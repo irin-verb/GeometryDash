@@ -1,0 +1,11 @@
+C:\Users\irver\Desktop\GeometryDash\Controller\bin\Debug\net8.0\Controller.deps.json
+C:\Users\irver\Desktop\GeometryDash\Controller\bin\Debug\net8.0\Controller.dll
+C:\Users\irver\Desktop\GeometryDash\Controller\bin\Debug\net8.0\Controller.pdb
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.AssemblyInfoInputs.cache
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.AssemblyInfo.cs
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.csproj.CoreCompileInputs.cache
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.dll
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\refint\Controller.dll
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\Controller.pdb
+C:\Users\irver\Desktop\GeometryDash\Controller\obj\Debug\net8.0\ref\Controller.dll
