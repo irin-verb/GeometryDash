@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ControllerConsole.Meta
 {
-    internal class RulesConsoleController
+    public class RulesConsoleController
     {
     }
 }

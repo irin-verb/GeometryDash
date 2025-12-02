@@ -3,20 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Model.Game.Core.Geometry;
-using Model.Game.Core.Map.MapObjects.Abstract;
+using Model.Game.Geometry;
 
-namespace Model.Game.Core.Map.MapObjects
+namespace Model.Game.PhysicalObjects
 {
-    public class Spike : MapObject
+    public class Spike : PhysicalObject
     {
-        public double Hight { get; private set; }
-        public Direction Direction { get; private set; }
+        private double _hight;
+        private Direction _direction;
 
-        public Spike(Point parPosition, Point parMinMapPoint, Point parMaxMapPoint, double parHight, Direction parDirection) : base(parPosition, parMinMapPoint, parMaxMapPoint)
+        public Spike(Point parPosition, Point parMinCoord, Point parMaxCoord, double parHight, Direction parDirection) : base(parPosition, parMinCoord, parMaxCoord)
         {
-            Hight = parHight;
-            Direction = parDirection;
+            _hight = parHight;
+            _direction = parDirection;
             DefinePoints();
         }
 
@@ -24,11 +23,11 @@ namespace Model.Game.Core.Map.MapObjects
         {
             base.DefinePoints();
 
-            double hight = Hight;
+            double hight = _hight;
             double cotangent = hight / Math.Sqrt(3);
             double hypotenuse = 2 * cotangent;
 
-            switch (Direction)
+            switch (_direction)
             {
                 case Direction.Up:
                     {

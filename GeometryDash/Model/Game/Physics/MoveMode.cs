@@ -4,9 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Core.Map
+namespace Model.Game.Physics
 {
-    public class MapInizialisationException : Exception
+    public enum MoveMode
     {
+        Normal,
+        Flight
     }
 }

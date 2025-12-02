@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Model.Game.Core.Geometry;
+using Model.Game.Geometry;
 
-namespace Model.Game.Core.Map.MapObjects.Abstract
+namespace Model.Game.PhysicalObjects
 {
-    public abstract class Line : MapObject
+    public abstract class Line : PhysicalObject
     {
         public Point EndPosition { get; private set; }
 
-        public Line(Point parStartPosition, Point parEndPosition, Point parMinMapPoint, Point parMaxMapPoint) : base(parStartPosition, parMinMapPoint, parMaxMapPoint)
+        public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) : base(parStartPosition, parMinCoord, parMaxCoord)
         {
             EndPosition = parEndPosition;
             DefinePoints();

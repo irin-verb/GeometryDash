@@ -4,13 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Core.Geometry
+namespace Model.Game.Color
 {
-    public enum Direction
+    public class ColorScheme
     {
-        Up,
-        Down,
-        Left,
-        Right
     }
 }
