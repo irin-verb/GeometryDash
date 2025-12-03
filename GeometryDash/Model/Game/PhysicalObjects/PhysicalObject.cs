@@ -13,6 +13,7 @@ namespace Model.Game.PhysicalObjects
         private Point _position;
         private Point _minCoord;
         private Point _maxCoord;
+        private readonly List<Point> _corners = new List<Point>();
 
         public Point Position
         {
@@ -24,7 +25,7 @@ namespace Model.Game.PhysicalObjects
                 _position = value;
             }
         }
-        public List<Point> Сorners { get; protected set; } = new List<Point>();
+        public IReadOnlyList<Point> Corners => _corners;
 
         public PhysicalObject(Point parPosition, Point parMinCoord, Point parMaxCoord)
         {
@@ -35,11 +36,19 @@ namespace Model.Game.PhysicalObjects
             Position = parPosition;
         }
 
-        public virtual void DefinePoints() => Сorners.Add(Position);
+        public virtual void DefinePoints() => AddCorner(Position);
 
-        public bool IsInside(Point parPoint)
+        protected bool IsInside(Point parPoint)
             => parPoint.X >= _minCoord.X && parPoint.X <= _maxCoord.X
             && parPoint.Y >= _minCoord.Y && parPoint.Y <= _minCoord.Y;
+
+        protected void AddCorner(Point parPoint)
+        {
+            if (!IsInside(parPoint))
+                throw new ArgumentOutOfRangeException();
+            _corners.Add(parPoint);
+        }
+
     }
 
 }

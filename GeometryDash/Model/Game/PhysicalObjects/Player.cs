@@ -11,23 +11,22 @@ namespace Model.Game.PhysicalObjects
     public class Player : PhysicalObject
     {
         private double _width;
-        public double CurrSpeedY { get; private set; }
+        public double CurrSpeedY { get; private set; } = 0;
         public GameMode GameMode { get; private set; } // !
 
         public Player(Point parPosition, double parWidth, GameMode parMode, Point parMinCoord, Point parMaxCoord) : base(parPosition, parMinCoord, parMaxCoord)
         {
             _width = parWidth;
             GameMode = parMode;
-            CurrSpeedY = 0;
             DefinePoints();
         }
 
         public override void DefinePoints()
         {
             base.DefinePoints();
-            Сorners.Add(Position + new Point(_width, 0));
-            Сorners.Add(Position + new Point(0, _width));
-            Сorners.Add(Position + new Point(_width, _width));
+            AddCorner(Position + new Point(_width, 0));
+            AddCorner(Position + new Point(0, _width));
+            AddCorner(Position + new Point(_width, _width));
         }
 
         // setPosition

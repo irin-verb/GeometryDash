@@ -31,26 +31,26 @@ namespace Model.Game.PhysicalObjects
             {
                 case Direction.Up:
                     {
-                        Сorners.Add(Position + new Point(cotangent, hight));
-                        Сorners.Add(Position + new Point(hypotenuse, 0));
+                        AddCorner(Position + new Point(cotangent, hight));
+                        AddCorner(Position + new Point(hypotenuse, 0));
                         break;
                     }
                 case Direction.Down:
                     {
-                        Сorners.Add(Position + new Point(cotangent, -hight));
-                        Сorners.Add(Position + new Point(hypotenuse, 0));
+                        AddCorner(Position + new Point(cotangent, -hight));
+                        AddCorner(Position + new Point(hypotenuse, 0));
                         break;
                     }
                 case Direction.Right:
                     {
-                        Сorners.Add(Position + new Point(0, hypotenuse));
-                        Сorners.Add(Position + new Point(hight, cotangent));
+                        AddCorner(Position + new Point(0, hypotenuse));
+                        AddCorner(Position + new Point(hight, cotangent));
                         break;
                     }
                 case Direction.Left:
                     {
-                        Сorners.Add(Position + new Point(0, hypotenuse));
-                        Сorners.Add(Position + new Point(-hight, cotangent));
+                        AddCorner(Position + new Point(0, hypotenuse));
+                        AddCorner(Position + new Point(-hight, cotangent));
                         break;
                     }
             }

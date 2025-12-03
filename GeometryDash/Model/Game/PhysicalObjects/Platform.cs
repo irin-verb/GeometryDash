@@ -22,9 +22,9 @@ namespace Model.Game.PhysicalObjects
         public override void DefinePoints()
         {
             base.DefinePoints();
-            Сorners.Add(Position + new Point(_width, 0));
-            Сorners.Add(Position + new Point(0, _height));
-            Сorners.Add(Position + new Point(_width, _height));
+            AddCorner(Position + new Point(_width, 0));
+            AddCorner(Position + new Point(0, _height));
+            AddCorner(Position + new Point(_width, _height));
         }
 
     }

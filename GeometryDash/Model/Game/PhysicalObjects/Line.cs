@@ -20,7 +20,7 @@ namespace Model.Game.PhysicalObjects
         public override void DefinePoints()
         {
             base.DefinePoints();
-            Сorners.Add(EndPosition);
+            AddCorner(EndPosition);
         }
 
     }
