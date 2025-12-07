@@ -31,8 +31,5 @@ namespace Model.Game.Map
         public PhysicalObject CreatePlayer(Point parPosition, double parWidth, GameMode parMode)
             => new Player(parPosition, parWidth, parMode, MinPoint, MaxPoint);
 
-        public PhysicalObject CreatePlayer(Point parPosition, double parWidth)
-            => new Player(parPosition, parWidth, MinPoint, MaxPoint);
-
     }
 }

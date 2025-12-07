@@ -10,7 +10,7 @@ namespace Model.Game.PhysicalObjects
 {
     public class Portal : Line
     {
-        public GameMode GameMode { get; private set; }
+        public GameMode GameMode { get; }
 
         public Portal(Point parPosition, GameMode parMode, Point parMinCoord, Point parMaxCoord)
             : base(

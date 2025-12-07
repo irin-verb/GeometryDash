@@ -16,10 +16,10 @@ namespace Model.Game.FileHandler
 {
     public static class GameMapLoader
     {
-        public static GameMap Load(string parPath)
+        public static GameMapBuilder Load(string parPath)
         {
             if (!File.Exists(parPath)) 
-                throw new FileNotFoundException();
+                throw new FileNotFoundException(); //!!!!!!!!!!!!!!!!!!!!!!!!!!! Ошибка инициализации карты
 
             string json = File.ReadAllText(parPath);
             JsonSerializerOptions options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
@@ -31,13 +31,12 @@ namespace Model.Game.FileHandler
             double mapWidth = data.Dimensions[0];
             double mapHeight = data.Dimensions[1];
  
-            GameMap resultMap = new GameMap(mapWidth, mapHeight);
+            GameMapBuilder resultMap = new GameMapBuilder(mapWidth, mapHeight);
             resultMap.AddMusic(data.Music);
             resultMap.AddPlayer(new Point(data.Player.Pos[0], data.Player.Pos[1]), data.Player.Width);
-
-            // Platforms
             foreach (var p in data.Platforms)
             {
+                resultMap.AddPlatform();
                 result.Platforms.Add(new Platform(
                     new Point(p.Pos[0], p.Pos[1]),
                     p.Width,

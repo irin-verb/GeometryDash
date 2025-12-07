@@ -20,7 +20,7 @@ namespace Model.Game.PhysicalObjects
             get => _position;
             protected set
             {
-                if (!IsInside(value))
+                if (!IsInsideCoords(value))
                     throw new ArgumentOutOfRangeException();
                 _position = value;
             }
@@ -38,13 +38,15 @@ namespace Model.Game.PhysicalObjects
 
         public virtual void DefinePoints() => AddCorner(Position);
 
-        protected bool IsInside(Point parPoint)
+        protected bool IsInsideCoords(Point parPoint)
             => parPoint.X >= _minCoord.X && parPoint.X <= _maxCoord.X
             && parPoint.Y >= _minCoord.Y && parPoint.Y <= _minCoord.Y;
 
+        public abstract PointInPoligon GetIntersection(Point parPoint);
+
         protected void AddCorner(Point parPoint)
         {
-            if (!IsInside(parPoint))
+            if (!IsInsideCoords(parPoint))
                 throw new ArgumentOutOfRangeException();
             _corners.Add(parPoint);
         }

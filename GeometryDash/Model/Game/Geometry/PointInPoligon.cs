@@ -4,9 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Exceptions
+namespace Model.Game.Geometry
 {
-    public class MapInitializationException : Exception
+    public enum PointInPoligon
     {
+        Inside,
+        Outside,
+        Touch
     }
 }

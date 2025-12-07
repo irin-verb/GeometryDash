@@ -9,13 +9,13 @@ namespace Model.Game.PhysicalObjects
 {
     public class Spike : PhysicalObject
     {
-        private double _hight;
-        private Direction _direction;
+        public double Hight { get; }
+        public Direction Direction { get; }
 
         public Spike(Point parPosition, Point parMinCoord, Point parMaxCoord, double parHight, Direction parDirection) : base(parPosition, parMinCoord, parMaxCoord)
         {
-            _hight = parHight;
-            _direction = parDirection;
+            Hight = parHight;
+            Direction = parDirection;
             DefinePoints();
         }
 
@@ -23,11 +23,11 @@ namespace Model.Game.PhysicalObjects
         {
             base.DefinePoints();
 
-            double hight = _hight;
+            double hight = Hight;
             double cotangent = hight / Math.Sqrt(3);
             double hypotenuse = 2 * cotangent;
 
-            switch (_direction)
+            switch (Direction)
             {
                 case Direction.Up:
                     {
@@ -55,6 +55,20 @@ namespace Model.Game.PhysicalObjects
                     }
             }
         }
+
+        public override PointInPoligon GetIntersection(Point parPoint)
+        {
+            var prevP = Corners[Corners.Count - 1];
+            foreach (Point currP in Corners)
+            {
+                if (GeometryUtils.IsPointTouchesLine(parPoint, prevP, currP))
+                    return PointInPoligon.Touch;
+                prevP = currP;
+            }
+            return GeometryUtils.IsPointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]) ?
+                PointInPoligon.Inside : PointInPoligon.Outside;
+        }
+
 
     }
 }

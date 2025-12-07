@@ -7,25 +7,9 @@ using Model.Game.Geometry;
 
 namespace Model.Game.PhysicalObjects
 {
-    public class Platform : PhysicalObject
+    public class Platform : Quadrangle
     {
-        private double _width;
-        private double _height;
-
-        public Platform(Point parPosition, Point parMinCoord, Point parMaxCoord, double parWidth, double parHeight) : base(parPosition, parMinCoord, parMaxCoord)
-        {
-            _width = parWidth;
-            _height = parHeight;
-            DefinePoints();
-        }
-
-        public override void DefinePoints()
-        {
-            base.DefinePoints();
-            AddCorner(Position + new Point(_width, 0));
-            AddCorner(Position + new Point(0, _height));
-            AddCorner(Position + new Point(_width, _height));
-        }
+        public Platform(Point parPosition, Point parMinCoord, Point parMaxCoord, double parWidth, double parHeight) : base(parPosition, parMinCoord, parMaxCoord, parWidth, parHeight) { }
 
     }
 }

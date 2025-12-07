@@ -8,32 +8,16 @@ using Model.Game.Physics;
 
 namespace Model.Game.PhysicalObjects
 {
-    public class Player : PhysicalObject
+    public class Player : Quadrangle
     {
         // СОСТОЯНИЯ ИГРОКА
-        public double Width { get; private set; }
         public double CurrSpeedY { get; private set; } = 0;
-        public GameMode? GameMode { get; private set; } = null;
+        public GameMode GameMode { get; private set; }
 
-        public Player(Point parPosition, double parWidth, Point parMinCoord, Point parMaxCoord) : base(parPosition, parMinCoord, parMaxCoord)
+        public Player(Point parPosition, double parWidth, GameMode parMode, Point parMinCoord, Point parMaxCoord) : base(parPosition, parMinCoord, parMaxCoord, parWidth, parWidth)
         {
-            Width = parWidth;
-            DefinePoints();
-        }
-
-        public Player(Point parPosition, double parWidth, GameMode parMode, Point parMinCoord, Point parMaxCoord) : base(parPosition, parMinCoord, parMaxCoord)
-        {
-            Width = parWidth;
             GameMode = parMode;
             DefinePoints();
-        }
-
-        public override void DefinePoints()
-        {
-            base.DefinePoints();
-            AddCorner(Position + new Point(Width, 0));
-            AddCorner(Position + new Point(0, Width));
-            AddCorner(Position + new Point(Width, Width));
         }
 
         public void SetPosition(Point parPosition)
@@ -44,8 +28,9 @@ namespace Model.Game.PhysicalObjects
 
         public void Jump()
         {
-            if (GameMode != null) 
-                CurrSpeedY = GameMode.SpeedJump;
+            CurrSpeedY = GameMode.SpeedJump;
         }
+
+    
     }
 }

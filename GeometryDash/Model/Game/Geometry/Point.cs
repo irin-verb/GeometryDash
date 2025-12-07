@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,6 +9,8 @@ namespace Model.Game.Geometry
 {
     public readonly struct Point
     {
+        public static readonly double EPS = 0.000001;
+
         public double X { get; }
         public double Y { get; }
 

@@ -9,7 +9,7 @@ namespace Model.Game.PhysicalObjects
 {
     public abstract class Line : PhysicalObject
     {
-        public Point EndPosition { get; private set; }
+        public Point EndPosition { get; }
 
         public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) : base(parStartPosition, parMinCoord, parMaxCoord)
         {
@@ -22,6 +22,9 @@ namespace Model.Game.PhysicalObjects
             base.DefinePoints();
             AddCorner(EndPosition);
         }
+
+        public override PointInPoligon GetIntersection(Point parPoint)
+            => GeometryUtils.IsPointTouchesLine(parPoint, Position, EndPosition) ? PointInPoligon.Touch : PointInPoligon.Outside;
 
     }
 }
