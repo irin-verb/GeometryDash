@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Model.Game.Geometry;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.Geometry.Polygons
 {
-    public abstract class Line : PhysicalObject
+    public abstract class Line : GeometryObject
     {
         public Point EndPosition { get; }
 
@@ -23,8 +23,8 @@ namespace Model.Game.PhysicalObjects
             AddCorner(EndPosition);
         }
 
-        public override PointInPoligon GetIntersection(Point parPoint)
-            => GeometryUtils.IsPointTouchesLine(parPoint, Position, EndPosition) ? PointInPoligon.Touch : PointInPoligon.Outside;
+        public override bool IsInside(Point parPoint)
+            => GeometryUtils.IsPointCrossLine(parPoint, Position, EndPosition);
 
     }
 }

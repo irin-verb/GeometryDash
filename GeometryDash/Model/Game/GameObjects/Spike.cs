@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Model.Game.Geometry;
+using Model.Game.Geometry.Polygons;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.GameObjects
 {
-    public class Spike : PhysicalObject
+    public class Spike : GeometryObject
     {
         public double Hight { get; }
         public Direction Direction { get; }
@@ -56,19 +57,7 @@ namespace Model.Game.PhysicalObjects
             }
         }
 
-        public override PointInPoligon GetIntersection(Point parPoint)
-        {
-            var prevP = Corners[Corners.Count - 1];
-            foreach (Point currP in Corners)
-            {
-                if (GeometryUtils.IsPointTouchesLine(parPoint, prevP, currP))
-                    return PointInPoligon.Touch;
-                prevP = currP;
-            }
-            return GeometryUtils.IsPointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]) ?
-                PointInPoligon.Inside : PointInPoligon.Outside;
-        }
-
-
+        public override bool IsInside(Point parPoint)
+            => GeometryUtils.PointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]);
     }
 }

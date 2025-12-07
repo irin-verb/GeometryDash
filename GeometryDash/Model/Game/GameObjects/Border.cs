@@ -1,11 +1,12 @@
 ﻿using Model.Game.Geometry;
+using Model.Game.Geometry.Polygons;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.GameObjects
 {
     public class Border : Line
     {

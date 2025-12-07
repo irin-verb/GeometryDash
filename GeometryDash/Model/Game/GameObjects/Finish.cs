@@ -4,15 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Model.Game.Geometry;
-using Model.Game.Physics;
+using Model.Game.Geometry.Polygons;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.GameObjects
 {
-    public class Portal : Line
+    public class Finish : Line
     {
-        public GameMode GameMode { get; }
-
-        public Portal(Point parPosition, GameMode parMode, Point parMinCoord, Point parMaxCoord)
+        public Finish(Point parPosition, Point parMinCoord, Point parMaxCoord)
             : base(
                   new Point(parPosition.X, Math.Min(parMinCoord.Y, parMaxCoord.Y)),
                   new Point(parPosition.X, Math.Max(parMinCoord.Y, parMaxCoord.Y)),
@@ -20,9 +18,7 @@ namespace Model.Game.PhysicalObjects
                   parMaxCoord
             )
         {
-            GameMode = parMode;
             DefinePoints();
         }
-
     }
 }

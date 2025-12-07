@@ -4,12 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Geometry
+namespace Model.Game.GameObjects.Other
 {
-    public enum PointInPoligon
+    public class ColorScheme
     {
-        Inside,
-        Outside,
-        Touch
     }
 }

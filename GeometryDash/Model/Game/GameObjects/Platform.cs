@@ -4,8 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Model.Game.Geometry;
+using Model.Game.Geometry.Polygons;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.GameObjects
 {
     public class Platform : Quadrangle
     {

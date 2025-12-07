@@ -1,4 +1,4 @@
-﻿using Model.Game.PhysicalObjects;
+﻿using Model.Game.GameObjects;
 
 namespace GeometryDash
 {

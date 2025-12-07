@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Model.Game.GameObjects.Other;
 using Model.Game.Geometry;
-using Model.Game.Physics;
+using Model.Game.Geometry.Polygons;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.GameObjects
 {
     public class Player : Quadrangle
     {
@@ -31,6 +32,6 @@ namespace Model.Game.PhysicalObjects
             CurrSpeedY = GameMode.SpeedJump;
         }
 
-    
+
     }
 }

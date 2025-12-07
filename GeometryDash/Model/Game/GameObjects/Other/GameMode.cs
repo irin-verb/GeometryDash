@@ -3,13 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Model.Game.Color;
 using Model.Game.Geometry;
 
-namespace Model.Game.Physics
+namespace Model.Game.GameObjects.Other
 {
     public class GameMode
-    {        
+    {
         public double SpeedX { get; private set; }
         public double SpeedJump { get; private set; }
         public double Gravity { get; private set; }
@@ -39,7 +38,7 @@ namespace Model.Game.Physics
             {
                 SpeedJump = positive(parSpeedJump);
                 Gravity = negative(parGravity);
-            }            
+            }
         }
 
     }

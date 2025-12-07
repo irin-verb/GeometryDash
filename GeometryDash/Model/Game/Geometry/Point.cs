@@ -9,8 +9,6 @@ namespace Model.Game.Geometry
 {
     public readonly struct Point
     {
-        public static readonly double EPS = 0.000001;
-
         public double X { get; }
         public double Y { get; }
 
@@ -22,5 +20,11 @@ namespace Model.Game.Geometry
 
         public static Point operator +(Point parPointA, Point parPointB)
         => new Point(parPointA.X + parPointB.X, parPointA.Y + parPointB.Y);
+
+        public override string ToString()
+        {
+            return "[" + X.ToString() + "; " + Y.ToString() + "]";
+        }
+
     }
 }

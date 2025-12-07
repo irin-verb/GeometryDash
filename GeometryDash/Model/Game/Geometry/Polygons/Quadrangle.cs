@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.PhysicalObjects
+namespace Model.Game.Geometry.Polygons
 {
-    public class Quadrangle : PhysicalObject
+    public abstract class Quadrangle : GeometryObject
     {
         public double Width { get; }
         public double Height { get; }
@@ -27,19 +27,9 @@ namespace Model.Game.PhysicalObjects
             AddCorner(Position + new Point(Width, Height));
         }
 
-        public override PointInPoligon GetIntersection(Point parPoint)
-        {
-            var prevP = Corners[Corners.Count - 1];
-            foreach (Point currP in Corners)
-            {
-                if (GeometryUtils.IsPointTouchesLine(parPoint, prevP, currP))
-                    return PointInPoligon.Touch;
-                prevP = currP;
-            }
-            return
-                parPoint.X >= Position.X && parPoint.X <= Position.X + Width &&
-                parPoint.Y >= Position.Y && parPoint.Y <= Position.Y + Height ?
-                PointInPoligon.Inside : PointInPoligon.Outside;
-        }
+        public override bool IsInside(Point parPoint)
+            => parPoint.X >= Position.X && parPoint.X <= Position.X + Width &&
+               parPoint.Y >= Position.Y && parPoint.Y <= Position.Y + Height;
+
     }
 }

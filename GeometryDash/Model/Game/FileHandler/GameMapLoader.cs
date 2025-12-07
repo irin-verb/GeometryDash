@@ -1,7 +1,7 @@
 ﻿using Model.Game.Exceptions;
 using Model.Game.FileHandler.Data;
 using Model.Game.Geometry;
-using Model.Game.Map;
+using Model.Game.Map.Builder;
 using Model.Game.PhysicalObjects;
 using System;
 using System.Collections.Generic;
