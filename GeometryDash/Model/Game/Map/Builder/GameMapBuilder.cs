@@ -15,8 +15,6 @@ namespace Model.Game.Map.Builder
     public class GameMapBuilder
     {
         // стоит ли игрок на портале, определен ли его режим
-        // в момент инициализации сразу границы
-        // отслеживать обращение к объекту? готова ли карта. выброс ошибок
         //IMMULABLE ARRAY БЫСТРЕЕ
 
         private MapObjectFactory _mapObjectFactory;
@@ -71,7 +69,9 @@ namespace Model.Game.Map.Builder
                 _platforms = new List<GeometryObject>();
             try
             {
-                _platforms.Add(_mapObjectFactory.CreatePlatform(parPosition, parWidth, parHeight));
+                var platform = _mapObjectFactory.CreatePlatform(parPosition, parWidth, parHeight);
+
+                _platforms.Add(platform);
             }
             catch (ArgumentOutOfRangeException ex)
             {
@@ -121,16 +121,27 @@ namespace Model.Game.Map.Builder
                 throw new MapInitException(MapInitException.NotDefinedPortals);
         }
 
-        public GameMap Build()
+        private void CheckCollisions(GeometryObject parObj)
+        {
+            IntersectionType collision;
+            IEnumerable<GeometryObject> all =
+                new List<GeometryObject> { _upperBorder, _lowerBorder, _finish }
+                .Concat(_platforms ?? Enumerable.Empty<GeometryObject>())
+                .Concat(_spikes ?? Enumerable.Empty<GeometryObject>());
+            foreach (var physObj in all)
+            {
+                collision = physObj.GetCollision(parObj);
+                if (collision == IntersectionType.Inside || collision == IntersectionType.Cross)
+                    throw new MapInitException(MapInitException.ObjectCollision + parObj.ToString() + physObj.ToString());
+            }
+        }
+
+        public void Build()
         {
             CheckAllDefinedFields();
-
             // опр game mode  
             try ArgumentOutOfRangeException
             _player = _mapObjectFactory.CreatePlayer(_playerPosition, _playerWidth, null);
             }
-
-
-
-    }
+        }
     }

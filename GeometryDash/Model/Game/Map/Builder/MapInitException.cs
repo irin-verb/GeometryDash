@@ -17,7 +17,10 @@ namespace Model.Game.Map.Builder
         public static readonly string NotDefinedSpikes = "Не добавлено ни одного шипа на карту";
         public static readonly string NotDefinedPlatforms = "Не добавлено ни одной платформы на карту";
 
+        public static readonly string OutOfRangeMap = "Карта недопустимого размера";
         public static readonly string OutOfRangeObject = "Объект выходит за границы карты: ";
+        public static readonly string ObjectCollision = "Объекты пересекаются:  ";
+
 
         private const string _exceptionName = "Ошибка инициализации игровой карты. ";
         private readonly string _message;

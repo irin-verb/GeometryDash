@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Model.Game.Geometry.Polygons;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +11,9 @@ namespace Model.Game.Geometry
     {
         private static readonly double EPS = 1e-9;
 
+        public static bool IsPointInCoords(Point parPoint, Point parMinCoord, Point parMaxCoord)
+            => parPoint.X >= parMinCoord.X && parPoint.X <= parMaxCoord.X
+            && parPoint.Y >= parMinCoord.Y && parPoint.Y <= parMaxCoord.Y;
         public static bool IsPointCrossLine(Point parPoint, Point parLineStart, Point parLineEnd)
         {
             var dx1 = parLineEnd.X - parLineStart.X; 
@@ -19,8 +23,7 @@ namespace Model.Game.Geometry
             var s = dx1 * dy - dx * dy1; 
             return Math.Abs(s) < EPS;
         }
-
-        public static bool PointInTriangle(Point parPoint, Point parA, Point parB, Point parC)
+        public static bool IsPointInTriangle(Point parPoint, Point parA, Point parB, Point parC)
         {
             // метод барицентрических координат
             // Векторы
@@ -48,8 +51,7 @@ namespace Model.Game.Geometry
             return (u >= 0) && (v >= 0) && (u + v <= 1);
         }
 
-
-        public static bool IsLineCrossLine(Point parA, Point parB, Point parC, Point parD)
+        public static IntersectionType GetLineIntersection(Point parA, Point parB, Point parC, Point parD)
         {
             // Быстрая проверка через ориентации (ориентированные площади)
             double o1 = Orientation(parA, parB, parC);
@@ -58,26 +60,25 @@ namespace Model.Game.Geometry
             double o4 = Orientation(parC, parD, parB);
             // Обычное пересечение
             if (o1 * o2 < 0 && o3 * o4 < 0)
-                return true;
+                return IntersectionType.Cross;
             // Особые случаи – точка лежит на отрезке
-            if (Math.Abs(o1) < EPS && OnSegment(parA, parB, parC)) return true; // C на AB
-            if (Math.Abs(o2) < EPS && OnSegment(parA, parB, parD)) return true; // D на AB
-            if (Math.Abs(o3) < EPS && OnSegment(parC, parD, parA)) return true; // A на CD
-            if (Math.Abs(o4) < EPS && OnSegment(parC, parD, parB)) return true; // B на CD 
-            return false;
+            if (Math.Abs(o1) < EPS && OnSegment(parA, parB, parC)) return IntersectionType.Touch; // C на AB
+            if (Math.Abs(o2) < EPS && OnSegment(parA, parB, parD)) return IntersectionType.Touch; // D на AB
+            if (Math.Abs(o3) < EPS && OnSegment(parC, parD, parA)) return IntersectionType.Touch; // A на CD
+            if (Math.Abs(o4) < EPS && OnSegment(parC, parD, parB)) return IntersectionType.Touch; // B на CD 
+            return IntersectionType.None;
         }
 
         // Ориентация тройки точек (A,B,C)
         // >0 – поворот влево, <0 – вправо, =0 — коллинеарны
         private static double Orientation(Point parA, Point parB, Point parC)
             => (parB.X - parA.X) * (parC.Y - parA.Y) - (parB.Y - parA.Y) * (parC.X - parA.X);
-
         // Проверка, что точка p лежит на отрезке AB (при условии коллинеарности)
         private static bool OnSegment(Point parA, Point parB, Point parPoint)
             => Math.Min(parA.X, parB.X) - EPS <= parPoint.X
             && parPoint.X <= Math.Max(parA.X, parB.X) + EPS
             && Math.Min(parA.Y, parB.Y) - EPS <= parPoint.Y
             && parPoint.Y <= Math.Max(parA.Y, parB.Y) + EPS;
-
     }
+
 }

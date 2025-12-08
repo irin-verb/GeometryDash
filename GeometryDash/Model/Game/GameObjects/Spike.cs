@@ -58,6 +58,6 @@ namespace Model.Game.GameObjects
         }
 
         public override bool IsInside(Point parPoint)
-            => GeometryUtils.PointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]);
+            => GeometryUtils.IsPointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]);
     }
 }

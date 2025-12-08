@@ -24,6 +24,7 @@ namespace Model.Game.GameObjects
         public void SetPosition(Point parPosition)
         {
             Position = parPosition;
+            // СТЕРЕТЬ ТОЧКИ
             DefinePoints();
         }
 

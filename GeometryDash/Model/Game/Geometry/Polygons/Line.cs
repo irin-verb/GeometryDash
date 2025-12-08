@@ -7,7 +7,7 @@ using Model.Game.Geometry;
 
 namespace Model.Game.Geometry.Polygons
 {
-    public abstract class Line : GeometryObject
+    public class Line : GeometryObject
     {
         public Point EndPosition { get; }
 
@@ -17,13 +17,14 @@ namespace Model.Game.Geometry.Polygons
             DefinePoints();
         }
 
-        public override void DefinePoints()
+        protected override void DefinePoints()
         {
-            base.DefinePoints();
+            ClearCorners();
+            AddCorner(Position);
             AddCorner(EndPosition);
         }
 
-        public override bool IsInside(Point parPoint)
+        protected override bool IsInside(Point parPoint)
             => GeometryUtils.IsPointCrossLine(parPoint, Position, EndPosition);
 
     }
