@@ -14,14 +14,15 @@ namespace Model.Game.Geometry.Polygons
         public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) : base(parStartPosition, parMinCoord, parMaxCoord)
         {
             EndPosition = parEndPosition;
-            DefinePoints();
+            Define();
         }
 
-        protected override void DefinePoints()
+        protected override void Define()
         {
             ClearCorners();
             AddCorner(Position);
             AddCorner(EndPosition);
+            FastBounds = Bounds.FromPoints(Position, EndPosition);
         }
 
         protected override bool IsInside(Point parPoint)

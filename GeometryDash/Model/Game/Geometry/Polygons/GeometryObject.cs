@@ -14,15 +14,29 @@ namespace Model.Game.Geometry.Polygons
         private Point _minCoord;
         private Point _maxCoord;
         private readonly List<Point> _corners = new List<Point>();
+        private Bounds _bounds;
 
         public IReadOnlyList<Point> Corners => _corners;
+
+        public Bounds FastBounds { 
+            get => _bounds;
+            protected set
+            {
+                var (min, max) = value.ToPoints();
+                if (!GeometryUtils.IsPointInCoords(min, _minCoord, _maxCoord))
+                    throw new GeometryException(GeometryException.PointOutOfCoords + min + _minCoord.ToString() + _maxCoord.ToString());
+                if (!GeometryUtils.IsPointInCoords(max, _minCoord, _maxCoord))
+                    throw new GeometryException(GeometryException.PointOutOfCoords + max + _minCoord.ToString() + _maxCoord.ToString());
+                _bounds = value;
+            }
+        }
         public Point Position
         {
             get => _position;
             protected set
             {
                 if (!GeometryUtils.IsPointInCoords(value, _minCoord, _maxCoord))
-                    throw new ArgumentOutOfRangeException(value.ToString());
+                    throw new GeometryException(GeometryException.PointOutOfCoords + value.ToString() + _minCoord.ToString() + _maxCoord.ToString());
                 _position = value;
             }
         }
@@ -30,19 +44,19 @@ namespace Model.Game.Geometry.Polygons
         public GeometryObject(Point parPosition, Point parMinCoord, Point parMaxCoord)
         {
             if (parMinCoord.X == parMaxCoord.X || parMinCoord.Y == parMaxCoord.Y)
-                throw new ArgumentException(parMinCoord.ToString() + parMaxCoord.ToString());
+                throw new GeometryException(GeometryException.InvalidCoords + parMinCoord.ToString() + parMaxCoord.ToString());
             _minCoord = new Point(Math.Min(parMinCoord.X, parMaxCoord.X), Math.Min(parMinCoord.Y, parMaxCoord.Y));
             _maxCoord = new Point(Math.Max(parMinCoord.X, parMaxCoord.X), Math.Max(parMinCoord.Y, parMaxCoord.Y));
             Position = parPosition;
         }
 
-        protected abstract void DefinePoints();
+        protected abstract void Define();
         protected abstract bool IsInside(Point parPoint);
 
         protected void AddCorner(Point parPoint)
         {
             if (!GeometryUtils.IsPointInCoords(parPoint, _minCoord, _maxCoord))
-                throw new ArgumentOutOfRangeException(parPoint.ToString());
+                throw new GeometryException(GeometryException.PointOutOfCoords + parPoint.ToString() + _minCoord.ToString() + _maxCoord.ToString());
             _corners.Add(parPoint);
         }
         protected void ClearCorners() { _corners.Clear(); }
@@ -54,7 +68,7 @@ namespace Model.Game.Geometry.Polygons
                     return false;
             return true;
         }
-        private IntersectionType GetCollision(Point parStartP, Point parEndP)
+        private IntersectionType GetIntersection(Point parStartP, Point parEndP)
         {
             IntersectionType res = IntersectionType.None;
             IntersectionType intersection;
@@ -69,14 +83,14 @@ namespace Model.Game.Geometry.Polygons
             return res;
         }
 
-        public IntersectionType GetCollision(GeometryObject parObj)
+        public IntersectionType GetIntersection(GeometryObject parObj)
         {
             IntersectionType res = IntersectionType.None;
             IntersectionType intersection;
             var prevP = parObj.Corners[parObj.Corners.Count - 1];
             foreach (Point currP in parObj.Corners)
             {
-                intersection = GetCollision(prevP, currP);
+                intersection = GetIntersection(prevP, currP);
                 if (intersection > res)
                     res = intersection;
                 prevP = currP;

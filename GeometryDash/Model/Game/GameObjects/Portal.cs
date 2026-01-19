@@ -9,21 +9,25 @@ using Model.Game.Geometry.Polygons;
 
 namespace Model.Game.GameObjects
 {
-    public class Portal : Line
+    public class Portal : GameObject
     {
         public GameMode GameMode { get; }
 
         public Portal(Point parPosition, GameMode parMode, Point parMinCoord, Point parMaxCoord)
             : base(
-                  new Point(parPosition.X, Math.Min(parMinCoord.Y, parMaxCoord.Y)),
-                  new Point(parPosition.X, Math.Max(parMinCoord.Y, parMaxCoord.Y)),
-                  parMinCoord,
-                  parMaxCoord
-            )
+                  new Line (
+                      new Point(parPosition.X, Math.Min(parMinCoord.Y, parMaxCoord.Y)),
+                      new Point(parPosition.X, Math.Max(parMinCoord.Y, parMaxCoord.Y)),
+                      parMinCoord,
+                      parMaxCoord
+                      )
+                  )
         {
             GameMode = parMode;
-            DefinePoints();
         }
+
+        public override PlayerIntersectionResult OnPlayerIntersection(Player player)
+            => PlayerIntersectionResult.Change;
 
     }
 }

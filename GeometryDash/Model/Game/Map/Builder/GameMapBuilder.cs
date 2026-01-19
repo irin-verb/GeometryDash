@@ -14,38 +14,50 @@ namespace Model.Game.Map.Builder
 {
     public class GameMapBuilder
     {
-        // стоит ли игрок на портале, определен ли его режим
-        //IMMULABLE ARRAY БЫСТРЕЕ
+        private MapObjectFactory _factory;
 
-        private MapObjectFactory _mapObjectFactory;
+        private readonly double _mapWidth;
+        private readonly double _mapHeight;
 
-        private double _mapWidth;
-        private double _mapHeight;
-
-        private Border _upperBorder;
-        private Border _lowerBorder;
-        private Finish _finish;
+        private readonly Border _upperBorder;
+        private readonly Border _lowerBorder;
+        private readonly Finish _finish;
 
         private Point? _playerPosition = null;
         private double? _playerWidth = null;
-
         private string? _music;
-        private Player? _player;
 
-        private List<GeometryObject>? _platforms;
-        private List<GeometryObject>? _spikes;
-        private List<Portal>? _portals;
+        private List<GameObject> _platforms = new();
+        private List<GameObject> _spikes = new();
+        private List<Portal> _portals = new();
+
 
         public GameMapBuilder(double parWidth, double parHeight)
         {
             _mapWidth = parWidth;
             _mapHeight = parHeight;
-            _mapObjectFactory = new MapObjectFactory(parWidth, parHeight);
-            _upperBorder = (Border)_mapObjectFactory.CreateBorder(new Point(0, _mapHeight));
-            _lowerBorder = (Border)_mapObjectFactory.CreateBorder(new Point(0, 0));
-            _finish = (Finish)_mapObjectFactory.CreateFinish(new Point(_mapWidth, 0));
+            _factory = new MapObjectFactory(parWidth, parHeight);
+            _upperBorder = (Border)_factory.CreateBorder(new Point(0, _mapHeight));
+            _lowerBorder = (Border)_factory.CreateBorder(new Point(0, 0));
+            _finish = (Finish)_factory.CreateFinish(new Point(_mapWidth, 0));
         }
 
+        private IEnumerable<GameObject> AllBarriers 
+            => new GameObject[] { _upperBorder, _lowerBorder, _finish }
+            .Concat(_platforms).Concat(_spikes);
+        private static bool IsHit(IntersectionType parType) 
+            => parType == IntersectionType.Inside || parType == IntersectionType.Cross;
+        private static bool IsIntersected(IntersectionType parType)
+            => parType != IntersectionType.None;
+        private void CheckCollisions(GameObject parObj)
+        {
+            foreach (var other in AllBarriers)
+            {
+                if (IsHit(other.GetIntersection(parObj)))
+                    throw new MapInitException(MapInitException.ObjectCollision + parObj.ToString() + " <-> " + other.ToString());
+            }
+        }
+     
         public void AddMusic(string parMusic)
         {
             if (_music != null)
@@ -57,7 +69,7 @@ namespace Model.Game.Map.Builder
 
         public void AddPlayer(Point parPosition, double parWidth)
         {
-            if (_playerPosition != null || _playerWidth != null)
+            if (_playerPosition != null)
                 throw new MapInitException(MapInitException.DefinedPlayer);
             _playerPosition = parPosition;
             _playerWidth = parWidth;
@@ -65,46 +77,24 @@ namespace Model.Game.Map.Builder
 
         public void AddPlatform(Point parPosition, double parWidth, double parHeight)
         {
-            if (_platforms == null)
-                _platforms = new List<GeometryObject>();
-            try
-            {
-                var platform = _mapObjectFactory.CreatePlatform(parPosition, parWidth, parHeight);
-
-                _platforms.Add(platform);
-            }
-            catch (ArgumentOutOfRangeException ex)
-            {
-                throw new MapInitException(MapInitException.OutOfRangeObject + ex.Message);
-            }
+            var platform = _factory.CreatePlatform(parPosition, parWidth, parHeight);
+            CheckCollisions(platform);
+            _platforms.Add(platform);
         }
 
         public void AddSpike(Point parPosition, double parHight, Direction parDirection)
-        {
-            if (_spikes == null)
-                _spikes = new List<GeometryObject>();
-            try
-            { 
-                _spikes.Add(_mapObjectFactory.CreateSpike(parPosition, parHight, parDirection)); 
-            }
-            catch (ArgumentOutOfRangeException ex)
-            {
-                throw new MapInitException(MapInitException.OutOfRangeObject + ex.Message);
-            }
+        { 
+            var spike = _factory.CreateSpike(parPosition, parHight, parDirection);
+            CheckCollisions(spike);
+            _spikes.Add(spike);
         }
 
         public void AddPortal(Point parPosition, GameMode parMode)
         {
-            if (_portals == null)
-                _portals = new List<Portal>();
-            try
-            {
-                _portals.Add((Portal)_mapObjectFactory.CreatePortal(parPosition, parMode));
-            }
-            catch (ArgumentOutOfRangeException ex)
-            {
-                throw new MapInitException(MapInitException.OutOfRangeObject + ex.Message);
-            }
+            var portal = _factory.CreatePortal(parPosition, parMode);
+            if (IsIntersected(_finish.GetIntersection(portal)))
+                throw new MapInitException(MapInitException.ObjectCollision + portal.ToString() + " <-> " + _finish.ToString());
+            _portals.Add((Portal)portal);
         }
 
         private void CheckAllDefinedFields()
@@ -113,35 +103,39 @@ namespace Model.Game.Map.Builder
                 throw new MapInitException(MapInitException.NotDefinedPlayer);
             if (_music == null)
                 throw new MapInitException(MapInitException.NotDefinedMusic);
-            if (_platforms == null)
+            if (_platforms.Count == 0)
                 throw new MapInitException(MapInitException.NotDefinedPlatforms);
-            if (_spikes == null)
+            if (_spikes.Count == 0)
                 throw new MapInitException(MapInitException.NotDefinedSpikes);
-            if (_platforms == null)
+            if (_portals.Count == 0)
                 throw new MapInitException(MapInitException.NotDefinedPortals);
         }
 
-        private void CheckCollisions(GeometryObject parObj)
+        private GameMode FindStartPortalMode(GeometryObject parPlayer)
         {
-            IntersectionType collision;
-            IEnumerable<GeometryObject> all =
-                new List<GeometryObject> { _upperBorder, _lowerBorder, _finish }
-                .Concat(_platforms ?? Enumerable.Empty<GeometryObject>())
-                .Concat(_spikes ?? Enumerable.Empty<GeometryObject>());
-            foreach (var physObj in all)
+            Portal? res = null;
+            foreach (var portal in _portals)
             {
-                collision = physObj.GetCollision(parObj);
-                if (collision == IntersectionType.Inside || collision == IntersectionType.Cross)
-                    throw new MapInitException(MapInitException.ObjectCollision + parObj.ToString() + physObj.ToString());
+                if (IsIntersected(portal.GetIntersection(parPlayer)))
+                {
+                    if (res != null)
+                        throw new MapInitException(MapInitException.DefinedStartPortal + res.ToString() +" <-> " + portal.ToString());
+                    res = portal;
+                }
             }
+            if (res == null)
+                throw new MapInitException(MapInitException.NotDefinedStartPortal);
+            return res.GameMode;
         }
 
-        public void Build()
+        public GameMap Build()
         {
             CheckAllDefinedFields();
-            // опр game mode  
-            try ArgumentOutOfRangeException
-            _player = _mapObjectFactory.CreatePlayer(_playerPosition, _playerWidth, null);
-            }
+            var tempPlayer = _factory.CreateSquare(_playerPosition.Value, _playerWidth.Value);
+            var mode = FindStartPortalMode(tempPlayer);
+            var player = (Player)_factory.CreatePlayer(_playerPosition.Value, _playerWidth.Value, mode);
+            CheckCollisions(player);
+            return new GameMap(_mapWidth, _mapHeight, player, _portals, AllBarriers.ToList());
         }
     }
+}

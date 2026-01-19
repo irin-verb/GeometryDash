@@ -15,23 +15,26 @@ namespace Model.Game.Map
     {
         public MapObjectFactory(double parWidth, double parHeight) : base(parWidth, parHeight) { }
 
-        public GeometryObject CreateSpike(Point parPosition, double parHight, Direction parDirection)
+        public GameObject CreateSpike(Point parPosition, double parHight, Direction parDirection)
          => new Spike(parPosition, MinPoint, MaxPoint, parHight, parDirection);
 
-        public GeometryObject CreatePlatform(Point parPosition, double parWidth, double parHeight)
+        public GameObject CreatePlatform(Point parPosition, double parWidth, double parHeight)
             => new Platform(parPosition, MinPoint, MaxPoint, parWidth, parHeight);
 
-        public GeometryObject CreateBorder(Point parPosition)
+        public GameObject CreateBorder(Point parPosition)
             => new Border(parPosition, MinPoint, MaxPoint);
 
-        public GeometryObject CreateFinish(Point parPosition)
+        public GameObject CreateFinish(Point parPosition)
             => new Finish(parPosition, MinPoint, MaxPoint);
 
-        public GeometryObject CreatePortal(Point parPosition, GameMode parMode)
+        public GameObject CreatePortal(Point parPosition, GameMode parMode)
             => new Portal(parPosition, parMode, MinPoint, MaxPoint);
 
-        public GeometryObject CreatePlayer(Point parPosition, double parWidth, GameMode parMode)
+        public GameObject CreatePlayer(Point parPosition, double parWidth, GameMode parMode)
             => new Player(parPosition, parWidth, parMode, MinPoint, MaxPoint);
+
+        public GeometryObject CreateSquare(Point parPosition, double parWidth) 
+            => new Quadrangle(parPosition, MinPoint, MaxPoint, parWidth, parWidth);
 
     }
 }

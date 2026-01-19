@@ -15,10 +15,10 @@ namespace Model.Game.Geometry.Polygons
         {
             Hight = parHight;
             Direction = parDirection;
-            DefinePoints();
+            Define();
         }
 
-        protected override void DefinePoints()
+        protected override void Define()
         {
             ClearCorners();
             AddCorner(Position);
@@ -54,6 +54,7 @@ namespace Model.Game.Geometry.Polygons
                         break;
                     }
             }
+            FastBounds = Bounds.FromPoints(Corners);
         }
 
         protected override bool IsInside(Point parPoint)

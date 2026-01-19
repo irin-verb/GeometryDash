@@ -16,20 +16,21 @@ namespace Model.Game.Geometry.Polygons
         {
             Width = parWidth;
             Height = parHeight;
-            DefinePoints();
+            Define();
         }
 
-        protected override void DefinePoints()
+        protected override void Define()
         {
             ClearCorners();
             AddCorner(Position);
             AddCorner(Position + new Point(Width, 0));
             AddCorner(Position + new Point(0, Height));
             AddCorner(Position + new Point(Width, Height));
+            FastBounds = Bounds.FromPoints(Corners);
         }
 
         protected override bool IsInside(Point parPoint)
-            => GeometryUtils.IsPointInCoords(parPoint, Position, Position + new Point(Width, Height)); 
-      
+            => GeometryUtils.IsPointInCoords(parPoint, Position, Position + new Point(Width, Height));
+
     }
 }
