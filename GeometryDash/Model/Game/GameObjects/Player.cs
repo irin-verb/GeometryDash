@@ -21,17 +21,13 @@ namespace Model.Game.GameObjects
             GameMode = parMode;
         }
 
-        public void SetPosition(Point parPosition)
-        {
-            Position = parPosition;
-            Define();
-        }
-
         public void Jump()
         {
             CurrSpeedY = GameMode.SpeedJump;
         }
 
+        public override PlayerIntersectionResult OnPlayerIntersection(Player player)
+            => PlayerIntersectionResult.None;
 
     }
 }

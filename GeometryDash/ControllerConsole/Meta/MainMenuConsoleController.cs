@@ -17,7 +17,7 @@ namespace ControllerConsole.Meta
             _menuMainView = new ViewConsole.Meta.MenuConsoleView(_menuMain);
 
             _menuMain[(int)Model.Meta.MainMenu.MenuIds.Exit].Enter += () => { needExit = true; };
-            _menuMain[(int)Model.Meta.MainMenu.MenuIds.Settings].Enter += CallSettings;
+            _menuMain[(int)Model.Meta.MainMenu.MenuIds.Rules].Enter += CallSettings;
         }
         private void CallSettings()
         {

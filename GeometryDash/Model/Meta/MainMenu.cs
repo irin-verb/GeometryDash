@@ -10,21 +10,20 @@ namespace Model.Meta
     {
         public enum MenuIds : int
         {
-            New,
-            Settings,
+            PLay,
+            Rules,
             Records,
             Exit
         }
         public MainMenu() : base("Главное меню")
         {
-            AddMenuItem(new MenuItem((int)MenuIds.Settings, "Настройки"));
-            AddMenuItem(new MenuItem((int)MenuIds.New, "Новая игра"));
+            AddMenuItem(new MenuItem((int)MenuIds.PLay, "Играть"));
+            AddMenuItem(new MenuItem((int)MenuIds.Rules, "Правила"));
             AddMenuItem(new MenuItem((int)MenuIds.Records, "Рекорды"));
-
             AddMenuItem(new MenuItem((int)MenuIds.Exit, "Выход"));
 
             //SetMenuItemStatus((int)MenuIds.New, MenuItem.Statuses.Focused);
-            SetMenuItemStatus((int)MenuIds.Settings, MenuItem.Statuses.Disabled);
+            SetMenuItemStatus((int)MenuIds.Rules, MenuItem.Statuses.Disabled);
             SelectNextItem();
         }
     }

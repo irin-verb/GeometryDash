@@ -22,13 +22,14 @@ namespace Model.Game.GameObjects.Other
             if (parSpeedX == 0 || parSpeedJump == 0 || parGravity == 0)
                 throw new ArgumentException();
 
-            SpeedX = parSpeedX;
             IsGravityReverced = parIsGravityReverced;
             MoveMode = parMoveMode;
             ColorScheme = parColorScheme;
 
             Func<double, double> positive = x => x > 0 ? x : -x;
             Func<double, double> negative = x => x < 0 ? x : -x;
+
+            SpeedX = positive(parSpeedX);
             if (parIsGravityReverced)
             {
                 SpeedJump = negative(parSpeedJump);

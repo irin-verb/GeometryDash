@@ -22,7 +22,19 @@ namespace Model.Game.GameObjects
         public IntersectionType GetIntersection(GameObject parObj) => Shape.GetIntersection(parObj.Shape);
         public IntersectionType GetIntersection(GeometryObject parObj) => Shape.GetIntersection(parObj);
 
+        public bool Intersects(GameObject parObj) => GetIntersection(parObj) != IntersectionType.None;
+        public bool Intersects(GeometryObject parObj) => GetIntersection(parObj) != IntersectionType.None;
 
+        public bool Collides(GameObject parObj)
+        {
+            var type = GetIntersection(parObj);
+            return type == IntersectionType.Inside || type == IntersectionType.Cross;
+        }
+        public bool Collides(GeometryObject parObj)
+        {
+            var type = GetIntersection(parObj);
+            return type == IntersectionType.Inside || type == IntersectionType.Cross;
+        }
 
     }
 }

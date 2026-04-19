@@ -19,3 +19,11 @@ C:\Users\irver\Desktop\GeometryDash\ControllerConsole\obj\Debug\net8.0\Controlle
 C:\Users\irver\Desktop\GeometryDash\ControllerConsole\obj\Debug\net8.0\refint\ControllerConsole.dll
 C:\Users\irver\Desktop\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.pdb
 C:\Users\irver\Desktop\GeometryDash\ControllerConsole\obj\Debug\net8.0\ref\ControllerConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.csproj.AssemblyReference.cache
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.AssemblyInfoInputs.cache
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.AssemblyInfo.cs
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.csproj.CoreCompileInputs.cache
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\refint\ControllerConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.pdb

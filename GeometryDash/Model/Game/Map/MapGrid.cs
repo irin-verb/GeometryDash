@@ -27,14 +27,15 @@ namespace Model.Game.Map
         private (int X, int Y) ToGridCoords(double parX, double parY) 
             => ((int)Math.Floor(parX / _cellSize), (int)Math.Floor(parY / _cellSize));
 
+        //какие ячейки сетки пересекает заданная область
         private List<(int X, int Y)> GetCoveredCells(Bounds parBounds)
         {
-            var (gx0, gy0) = ToGridCoords(parBounds.Right, parBounds.Top);
-            var (gx1, gy1) = ToGridCoords(parBounds.Left, parBounds.Bottom);
+            var (x0, y0) = ToGridCoords(parBounds.Left, parBounds.Bottom);
+            var (x1, y1) = ToGridCoords(parBounds.Right, parBounds.Top);
             var result = new List<(int, int)>();
-            for (int gx = gx0; gx <= gx1; gx++)
-                for (int gy = gy0; gy <= gy1; gy++)
-                    result.Add((gx, gy));
+            for (int x = x0; x <= x1; x++)
+                for (int y = y0; y <= y1; y++)
+                    result.Add((x, y));
             return result;
         }
 
@@ -59,6 +60,7 @@ namespace Model.Game.Map
                 Add(obj);
         }
 
+        //какие объекты находятся в заданной области
         public List<GameObject> Search(Bounds parBounds)
         {
             var result = new HashSet<GameObject>();

@@ -14,10 +14,10 @@ namespace Model.Game.Geometry.Polygons
         public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) : base(parStartPosition, parMinCoord, parMaxCoord)
         {
             EndPosition = parEndPosition;
-            Define();
+            Initialize();
         }
 
-        protected override void Define()
+        protected override void Initialize()
         {
             ClearCorners();
             AddCorner(Position);

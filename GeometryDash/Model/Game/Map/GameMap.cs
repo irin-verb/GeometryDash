@@ -26,6 +26,6 @@ namespace Model.Game.Map
             Grid.Add(Portals);
             Grid.Add(PhysicalBarriers);
         }
-
+        
     }
 }

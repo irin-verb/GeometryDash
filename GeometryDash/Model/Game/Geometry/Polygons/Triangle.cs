@@ -15,10 +15,10 @@ namespace Model.Game.Geometry.Polygons
         {
             Hight = parHight;
             Direction = parDirection;
-            Define();
+            Initialize();
         }
 
-        protected override void Define()
+        protected override void Initialize()
         {
             ClearCorners();
             AddCorner(Position);
