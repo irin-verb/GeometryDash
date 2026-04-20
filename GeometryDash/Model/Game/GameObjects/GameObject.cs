@@ -21,6 +21,7 @@ namespace Model.Game.GameObjects
             Shape = parObj.Shape.Copy();
         }
 
+
         public abstract PlayerIntersectionResult OnPlayerIntersection(Player player);    
 
         public IntersectionType GetIntersection(GameObject parObj) => Shape.GetIntersection(parObj.Shape);

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,22 +12,15 @@ namespace Model.Game.Geometry.Polygons
     {
         public Point EndPosition { get; }
 
-        public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) : base(parStartPosition, parMinCoord, parMaxCoord)
+        public Line(Point parStartPosition, Point parEndPosition, Point parMinCoord, Point parMaxCoord) 
+            : base(parStartPosition, parMinCoord, parMaxCoord, new[] { parStartPosition, parEndPosition })
         {
             EndPosition = parEndPosition;
-            Initialize();
         }
+
         public Line(Line parLine) : base(parLine)
         {
             EndPosition = parLine.EndPosition;
-        }
-
-        protected override void Initialize()
-        {
-            ClearCorners();
-            AddCorner(Position);
-            AddCorner(EndPosition);
-            FastBounds = Bounds.FromPoints(Position, EndPosition);
         }
 
         protected override bool IsInside(Point parPoint)

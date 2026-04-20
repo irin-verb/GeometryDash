@@ -11,6 +11,7 @@ namespace Model.Game.GameObjects
 {
     public class Player : GameObject
     {
+        // СОСТОЯНИЯ ИГРОКА
         public double CurrSpeedY { get; private set; } = 0;
         public GameMode GameMode { get; private set; }
 

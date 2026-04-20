@@ -21,6 +21,9 @@ namespace Model.Game.Geometry
             Bottom = parBottom;
         }
 
+        public bool Intersects(Bounds bounds) 
+            => Left <= bounds.Right && Right >= bounds.Left && Bottom <= bounds.Top && Top >= bounds.Bottom;
+
         public (Point Min, Point Max) ToPoints()
             => (new Point(Left, Bottom), new Point(Right, Top));
 
