@@ -30,7 +30,7 @@ namespace Model.Game.GameObjects.Other
             Func<double, double> negative = x => x < 0 ? x : -x;
 
             SpeedX = positive(parSpeedX);
-            if (parIsGravityReverced)
+            if (IsGravityReverced)
             {
                 SpeedJump = negative(parSpeedJump);
                 Gravity = positive(parGravity);
@@ -41,6 +41,18 @@ namespace Model.Game.GameObjects.Other
                 Gravity = negative(parGravity);
             }
         }
+        public GameMode(GameMode parMode)
+        {
+            IsGravityReverced = parMode.IsGravityReverced;
+            MoveMode = parMode.MoveMode;
+            ColorScheme = parMode.ColorScheme.Copy();
+
+            SpeedX = parMode.SpeedX;
+            Gravity = parMode.Gravity;
+            SpeedJump = parMode.SpeedJump;
+        }
+
+        public GameMode Copy() => new GameMode(this);
 
     }
 }

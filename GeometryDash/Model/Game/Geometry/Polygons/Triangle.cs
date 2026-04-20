@@ -17,6 +17,11 @@ namespace Model.Game.Geometry.Polygons
             Direction = parDirection;
             Initialize();
         }
+        public Triangle(Triangle parTr) : base(parTr) 
+        {
+            Hight = parTr.Hight;
+            Direction = parTr.Direction;
+        }
 
         protected override void Initialize()
         {
@@ -60,5 +65,6 @@ namespace Model.Game.Geometry.Polygons
         protected override bool IsInside(Point parPoint)
             => GeometryUtils.IsPointInTriangle(parPoint, Corners[0], Corners[1], Corners[2]);
 
+        public override GeometryObject Copy() => new Triangle(this);
     }
 }

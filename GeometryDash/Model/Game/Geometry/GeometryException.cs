@@ -11,6 +11,7 @@ namespace Model.Game.Geometry
     {
         public static string PointOutOfCoords { get; } = "Точка выходит за пределы координатной плоскости: ";
         public static string InvalidCoords { get; } = "Недопустимый формат координатной плоскости: ";
+        public static string NotInitializedObj { get; } = "Фигура не была полностью инициализирована после создания";
 
         private const string _exceptionName = "Ошибка геометрии. ";
         private readonly string _message;

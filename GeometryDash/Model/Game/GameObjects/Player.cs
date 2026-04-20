@@ -11,7 +11,6 @@ namespace Model.Game.GameObjects
 {
     public class Player : GameObject
     {
-        // СОСТОЯНИЯ ИГРОКА
         public double CurrSpeedY { get; private set; } = 0;
         public GameMode GameMode { get; private set; }
 
@@ -19,6 +18,11 @@ namespace Model.Game.GameObjects
             : base(new Quadrangle(parPosition, parMinCoord, parMaxCoord, parWidth, parWidth))
         {
             GameMode = parMode;
+        }
+        public Player(Player parPl) : base(parPl)
+        {
+            CurrSpeedY = parPl.CurrSpeedY;
+            GameMode = parPl.GameMode.Copy();
         }
 
         public void Jump()

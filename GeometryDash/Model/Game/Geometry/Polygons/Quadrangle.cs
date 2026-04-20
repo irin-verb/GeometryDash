@@ -18,6 +18,14 @@ namespace Model.Game.Geometry.Polygons
             Height = parHeight;
             Initialize();
         }
+        public Quadrangle(Quadrangle parQuadr) : base(parQuadr)
+        {
+            Width = parQuadr.Width;
+            Height = parQuadr.Height;
+        }
+
+        public (Point A, Point B) GetTopSide() => (Position + new Point(0, Height), Position + new Point(Width, Height));
+        public (Point A, Point B) GetBottomSide() => (Position, Position + new Point(Width, 0));
 
         protected override void Initialize()
         {
@@ -32,5 +40,6 @@ namespace Model.Game.Geometry.Polygons
         protected override bool IsInside(Point parPoint)
             => GeometryUtils.IsPointInCoords(parPoint, Position, Position + new Point(Width, Height));
 
+        public override GeometryObject Copy() => new Quadrangle(this);
     }
 }

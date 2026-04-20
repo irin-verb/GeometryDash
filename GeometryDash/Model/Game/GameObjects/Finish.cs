@@ -21,6 +21,7 @@ namespace Model.Game.GameObjects
                       )
                   )
         { }
+        public Finish(Finish parFinish) : base(parFinish) { }
 
         public override PlayerIntersectionResult OnPlayerIntersection(Player player)
             => PlayerIntersectionResult.Win;

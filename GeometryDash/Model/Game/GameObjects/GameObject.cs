@@ -14,7 +14,11 @@ namespace Model.Game.GameObjects
 
         public GameObject(GeometryObject parShape)
         {
-            Shape = parShape;
+            Shape = parShape.Copy();
+        }
+        public GameObject(GameObject parObj) 
+        {
+            Shape = parObj.Shape.Copy();
         }
 
         public abstract PlayerIntersectionResult OnPlayerIntersection(Player player);    

@@ -25,6 +25,10 @@ namespace Model.Game.GameObjects
         {
             GameMode = parMode;
         }
+        public Portal(Portal parPortal) : base(parPortal) 
+        {
+            GameMode = parPortal.GameMode.Copy();
+        }
 
         public override PlayerIntersectionResult OnPlayerIntersection(Player player)
             => PlayerIntersectionResult.Change;

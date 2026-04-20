@@ -14,6 +14,7 @@ namespace Model.Game.GameObjects
         public Spike(Point parPosition, Point parMinCoord, Point parMaxCoord, double parHight, Direction parDirection) 
             : base(new Triangle(parPosition, parMinCoord, parMaxCoord, parHight, parDirection))
         { }
+        public Spike(Spike parSpike): base(parSpike) { }
 
         public override PlayerIntersectionResult OnPlayerIntersection(Player player)
             => PlayerIntersectionResult.Kill;

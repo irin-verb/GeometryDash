@@ -21,6 +21,7 @@ namespace Model.Game.GameObjects
                       )
                   )
         { }
+        public Border(Border parBord) : base(parBord) { }
 
         public override PlayerIntersectionResult OnPlayerIntersection(Player player)
             => PlayerIntersectionResult.Kill;

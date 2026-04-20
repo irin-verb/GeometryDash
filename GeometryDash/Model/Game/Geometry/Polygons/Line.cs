@@ -16,6 +16,10 @@ namespace Model.Game.Geometry.Polygons
             EndPosition = parEndPosition;
             Initialize();
         }
+        public Line(Line parLine) : base(parLine)
+        {
+            EndPosition = parLine.EndPosition;
+        }
 
         protected override void Initialize()
         {
@@ -28,5 +32,6 @@ namespace Model.Game.Geometry.Polygons
         protected override bool IsInside(Point parPoint)
             => GeometryUtils.IsPointCrossLine(parPoint, Position, EndPosition);
 
+        public override GeometryObject Copy() => new Line(this); 
     }
 }
