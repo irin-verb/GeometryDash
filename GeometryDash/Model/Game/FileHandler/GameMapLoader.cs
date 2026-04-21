@@ -1,5 +1,9 @@
-﻿using Model.Game.FileHandler.Data;
+﻿using Model.Game.Color;
+using Model.Game.FileHandler.Data;
+using Model.Game.GameObjects;
+using Model.Game.GameObjects.Other;
 using Model.Game.Geometry;
+using Model.Game.Map;
 using Model.Game.Map.Builder;
 using System;
 using System.Collections.Generic;
@@ -14,58 +18,91 @@ namespace Model.Game.FileHandler
 {
     public static class GameMapLoader
     {
-        public static GameMapBuilder Load(string parPath)
+        public static GameMap Load(string parPath)
         {
-            if (!File.Exists(parPath)) 
-                throw new FileNotFoundException(); //!!!!!!!!!!!!!!!!!!!!!!!!!!! Ошибка инициализации карты
+            // первичное чтение
+            if (!File.Exists(parPath))
+                throw new MapLoadException(MapLoadException.FileNotFound + parPath);
+            var json = File.ReadAllText(parPath);
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
-            string json = File.ReadAllText(parPath);
-            JsonSerializerOptions options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            MapData data = JsonSerializer.Deserialize<MapData>(json, options);
+            MapData data = JsonSerializer.Deserialize<MapData>(json, options) ?? throw new Exception("Invalid JSON");
+            if (data == null) throw new MapLoadException(MapLoadException.FileEmpty + parPath);
 
-            if (data == null)
-                throw new MapInitializationException();
+            // строитель и основные параметры карты
+            var (mapW, mapH) = (data.Dimensions[0], data.Dimensions[1]);
+            var (playerX, playerY) = (data.Player.Pos[0], data.Player.Pos[1]);
+            var playerPos = new Point(playerX, playerY);
+            var playerW = data.Player.Width;
 
-            double mapWidth = data.Dimensions[0];
-            double mapHeight = data.Dimensions[1];
- 
-            GameMapBuilder resultMap = new GameMapBuilder(mapWidth, mapHeight);
-            resultMap.AddMusic(data.Music);
-            resultMap.AddPlayer(new Point(data.Player.Pos[0], data.Player.Pos[1]), data.Player.Width);
-            foreach (var p in data.Platforms)
+            var builder = new GameMapBuilder(mapW, mapH, playerPos, playerW);
+
+            // музыка
+            var music = data.Music;
+            if (!File.Exists(music))
+                throw new MapLoadException(MapLoadException.NotFoundMusic + music);
+            builder.AddMusic(music);
+
+            // платформы
+            foreach (var p in data.Platforms ?? [])
+                builder.AddPlatform(new Point(p.Pos[0], p.Pos[1]), p.Width, p.Height);
+
+            // шипы
+            foreach (var s in data.Spikes ?? [])
             {
-                resultMap.AddPlatform();
-                result.Platforms.Add(new Platform(
-                    new Point(p.Pos[0], p.Pos[1]),
-                    p.Width,
-                    p.Height,
-                    min, max
-                ));
+                try
+                {
+                    var direction = ParseDirection(s.Direction);
+                    builder.AddSpike(new Point(s.Pos[0], s.Pos[1]), s.Height, direction);
+                }
+                catch
+                {
+                    throw new MapLoadException(MapLoadException.UnnownDirection + s.Direction);
+                }
             }
 
-            // Spikes
-            foreach (var s in data.Spikes)
+            // порталы
+            foreach (var portal in data.Portals ?? [])
             {
-                result.Spikes.Add(new Spike(
-                    new Point(s.Pos[0], s.Pos[1]),
-                    s.Height,
-                    s.Direction,
-                    min, max
-                ));
+                var velocityX = portal.Mode.DefaultSpeed[0];
+                var velocityJump = portal.Mode.DefaultSpeed[1];
+                var gravity = portal.Mode.Gravity;
+
+                MoveMode moveMode;
+                ColorScheme colorScheme;
+                try
+                {
+                    moveMode = ParseMovementMode(portal.Mode.MovementMode);
+                }
+                catch
+                {
+                    throw new MapLoadException(MapLoadException.UnknownMode + portal.Mode.MovementMode);
+                }
+                try
+                {
+                    colorScheme = ParseColorScheme(portal.Mode.ColorScheme);
+                }
+                catch
+                {
+                    throw new MapLoadException(MapLoadException.UnknownColorScheme + portal.Mode.ColorScheme);
+                }
+
+                var mode = new GameMode(velocityX, velocityJump, gravity, moveMode, colorScheme);
+                builder.AddPortal(new Point(portal.X, 0), mode);
             }
 
-            // Portals
-            foreach (var portal in data.Portals)
-            {
-                result.Portals.Add(new Portal(
-                    new Point(portal.X, 0),
-                    portal.Mode,
-                    min, max
-                ));
-            }
-
-            return result;
+            return builder.Build();   
         }
+
+        private static Direction ParseDirection(string parDirectionName) => DirectionExtensions.ToDirection(parDirectionName);
+        private static MoveMode ParseMovementMode(string parModeName) => MoveModeExtencions.ToMode(parModeName);
+
+        private static ColorScheme ParseColorScheme(string parTypeName)
+        {
+            ColorSchemeType type = ColorSchemeTypeExtensions.ToColorSchemeType(parTypeName);
+            return ColorSchemeFactory.Create(type);
+        }
+
 
     }
 }

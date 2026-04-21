@@ -7,8 +7,7 @@ using System.Threading.Tasks;
 namespace Model.Game.Map.Builder
 {
     public class MapInitException : Exception
-    {
-        public static string NotFoundMusic { get; } = "Файл с музыкой не найден: ";
+    {  
         public static string DefinedMusic { get; } = "Попытка добавить более чем одну музыку";
         public static string DefinedPlayer { get; } = "Попытка добавить более чем одного игрока";
         public static string NotDefinedMusic { get; } = "Не добавлено ни одной музыки";

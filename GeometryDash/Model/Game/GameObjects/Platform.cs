@@ -21,17 +21,17 @@ namespace Model.Game.GameObjects
             var res = PlayerIntersectionResult.Kill;
             if ((!Collides(parPlayer)) 
                 && parPlayer.GameMode.MoveMode == MoveMode.Normal 
-                && OnPlatformTop(parPlayer.GameMode.IsGravityReverced))  
+                && OnPlatformTop(parPlayer.GameMode.Gravity < 0))  
             {
                 res = PlayerIntersectionResult.Stand;
             }
             return res;
         }
 
-        private bool OnPlatformTop(bool parGravityReverced)
+        private bool OnPlatformTop(bool parIsGravityReverced)
         {
             var quadr = (Quadrangle)Shape;
-            var (aQ, bQ) = parGravityReverced ? quadr.GetBottomSide() : quadr.GetTopSide();
+            var (aQ, bQ) = parIsGravityReverced ? quadr.GetBottomSide() : quadr.GetTopSide();
             var (minQ, maxQ) = (quadr.MinCoord, quadr.MaxCoord);
             var line = new Line(aQ, bQ, minQ, maxQ);
             return GetIntersection(line) == IntersectionType.Touch;

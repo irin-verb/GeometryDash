@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Model.Game.Map.Builder
 {
@@ -64,8 +65,6 @@ namespace Model.Game.Map.Builder
         {
             if (_music != null)
                 throw new MapInitException(MapInitException.DefinedMusic);
-            if (!File.Exists(parMusic))
-                throw new MapInitException(MapInitException.NotFoundMusic + parMusic);
             _music = parMusic;
             return this;
         }

@@ -12,7 +12,6 @@
   ],
   "portals": [
     { "x": 1500,
-      "mode": { "default_speed": [400, 650], "gravity": -1000, "movement_mode": "normal", "color_scheme": "cianic"
-      }
+      "mode": { "default_speed": [400, 650], "gravity": -1000, "movement_mode": "normal", "color_scheme": "cianic" }
     }
   ]}

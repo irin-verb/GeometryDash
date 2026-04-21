@@ -27,3 +27,16 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\refint\ControllerConsole.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ControllerConsole.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\ControllerConsole.deps.json
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\ControllerConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\ControllerConsole.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\Controller.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\Model.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\View.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\ViewConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\Controller.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\ViewConsole.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\Model.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\View.pdb
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\Controll.8A129C4A.Up2Date
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ref\ControllerConsole.dll

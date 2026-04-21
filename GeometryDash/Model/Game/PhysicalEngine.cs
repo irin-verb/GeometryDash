@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Model.Game
 {
-    internal class PhysicalEngine
+    public class PhysicalEngine
     {
     }
 }

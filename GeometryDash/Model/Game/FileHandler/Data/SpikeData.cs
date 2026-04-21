@@ -13,3 +13,4 @@ namespace Model.Game.FileHandler.Data
         public string Direction { get; set; }
     }
 }
+

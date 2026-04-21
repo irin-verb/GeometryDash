@@ -2,7 +2,6 @@
 using Model.Game.GameObjects.Other;
 using Model.Game.Geometry;
 using Model.Game.Geometry.Polygons;
-using Model.Game.PhysicalObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
