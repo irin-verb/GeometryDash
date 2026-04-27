@@ -3,20 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BB1276E6-3FD5-414A-B237-A9B5CBAD84A3}|GeometryDashConsoleLauncher\\GeometryDashConsoleLauncher.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\geometrydashconsolelauncher\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB1276E6-3FD5-414A-B237-A9B5CBAD84A3}|GeometryDashConsoleLauncher\\GeometryDashConsoleLauncher.csproj|solutionrelative:geometrydashconsolelauncher\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\filehandler\\gamemaploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\filehandler\\gamemaploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F980695E-8291-4B11-891A-4C099C42C375}|ControllerConsole\\ControllerConsole.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\controllerconsole\\meta\\mainmenuconsolecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F980695E-8291-4B11-891A-4C099C42C375}|ControllerConsole\\ControllerConsole.csproj|solutionrelative:controllerconsole\\meta\\mainmenuconsolecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\filehandler\\mapdatavalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\filehandler\\mapdatavalidator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\map\\mapobjectfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\map\\mapobjectfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\resourses\\map.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\resourses\\map.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\filehandler\\maploadexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\filehandler\\maploadexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,54 +30,54 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MapObjectFactory.cs",
-              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\Map\\MapObjectFactory.cs",
-              "RelativeDocumentMoniker": "Model\\Game\\Map\\MapObjectFactory.cs",
-              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\Map\\MapObjectFactory.cs",
-              "RelativeToolTip": "Model\\Game\\Map\\MapObjectFactory.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-21T16:05:42.111Z",
+              "DocumentIndex": 2,
+              "Title": "map.json",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Resourses\\map.json",
+              "RelativeDocumentMoniker": "Model\\Resourses\\map.json",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Resourses\\map.json",
+              "RelativeToolTip": "Model\\Resourses\\map.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-27T13:02:53.224Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MainMenuConsoleController.cs",
-              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\ControllerConsole\\Meta\\MainMenuConsoleController.cs",
-              "RelativeDocumentMoniker": "ControllerConsole\\Meta\\MainMenuConsoleController.cs",
-              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\ControllerConsole\\Meta\\MainMenuConsoleController.cs",
-              "RelativeToolTip": "ControllerConsole\\Meta\\MainMenuConsoleController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBMAAAA8AAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "MapLoadException.cs",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\MapLoadException.cs",
+              "RelativeDocumentMoniker": "Model\\Game\\FileHandler\\MapLoadException.cs",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\MapLoadException.cs",
+              "RelativeToolTip": "Model\\Game\\FileHandler\\MapLoadException.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-21T16:05:31.942Z",
+              "WhenOpened": "2026-04-27T12:59:51.656Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\GeometryDashConsoleLauncher\\Program.cs",
-              "RelativeDocumentMoniker": "GeometryDashConsoleLauncher\\Program.cs",
-              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\GeometryDashConsoleLauncher\\Program.cs",
-              "RelativeToolTip": "GeometryDashConsoleLauncher\\Program.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAIwBIAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-21T16:04:59.04Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "GameMapLoader.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\GameMapLoader.cs",
               "RelativeDocumentMoniker": "Model\\Game\\FileHandler\\GameMapLoader.cs",
               "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\GameMapLoader.cs",
               "RelativeToolTip": "Model\\Game\\FileHandler\\GameMapLoader.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAADwvxgAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-21T12:23:35.669Z",
+              "WhenOpened": "2026-04-27T12:33:43.133Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MapDataValidator.cs",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\MapDataValidator.cs",
+              "RelativeDocumentMoniker": "Model\\Game\\FileHandler\\MapDataValidator.cs",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\FileHandler\\MapDataValidator.cs",
+              "RelativeToolTip": "Model\\Game\\FileHandler\\MapDataValidator.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwEAAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T12:01:58.13Z",
               "EditorCaption": ""
             }
           ]

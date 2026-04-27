@@ -20,3 +20,4 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Model\bin\Debug\net8.0\Model
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Model\bin\Debug\net8.0\Model.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Model\bin\Debug\net8.0\Model.pdb
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Model\obj\Debug\net8.0\ref\Model.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Model\bin\Debug\net8.0\Resourses\map.json

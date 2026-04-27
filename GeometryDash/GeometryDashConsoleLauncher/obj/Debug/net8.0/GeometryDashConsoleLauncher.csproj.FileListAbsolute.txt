@@ -50,3 +50,4 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\GeometryDashConsoleLauncher\
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\GeometryDashConsoleLauncher\obj\Debug\net8.0\Geometry.02A58F1A.Up2Date
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\GeometryDashConsoleLauncher\obj\Debug\net8.0\GeometryDashConsoleLauncher.genruntimeconfig.cache
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\GeometryDashConsoleLauncher\obj\Debug\net8.0\ref\GeometryDashConsoleLauncher.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\GeometryDashConsoleLauncher\bin\Debug\net8.0\Resourses\map.json

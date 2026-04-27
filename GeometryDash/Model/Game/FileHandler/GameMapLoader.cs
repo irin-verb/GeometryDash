@@ -1,6 +1,6 @@
-﻿using Model.Game.Color;
-using Model.Game.FileHandler.Data;
+﻿using Model.Game.FileHandler.Data;
 using Model.Game.GameObjects;
+using Model.Game.GameObjects.Color;
 using Model.Game.GameObjects.Other;
 using Model.Game.Geometry;
 using Model.Game.Map;
@@ -18,47 +18,42 @@ namespace Model.Game.FileHandler
 {
     public static class GameMapLoader
     {
-        public static GameMap Load(string parPath)
+        private static string _fileName = "map.json";
+        private static string _resoursesFolder = "Resourses";
+
+        public static GameMap Load()
         {
+            string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            string fullPath = Path.Combine(baseDirectory, _resoursesFolder, _fileName);
+
             // первичное чтение
-            if (!File.Exists(parPath))
-                throw new MapLoadException(MapLoadException.FileNotFound + parPath);
-            var json = File.ReadAllText(parPath);
+            if (!File.Exists(fullPath))
+                throw new MapLoadException(MapLoadException.FileNotFound + fullPath);
+            var json = File.ReadAllText(fullPath);
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
-            MapData data = JsonSerializer.Deserialize<MapData>(json, options) ?? throw new Exception("Invalid JSON");
-            if (data == null) throw new MapLoadException(MapLoadException.FileEmpty + parPath);
+            MapData data = JsonSerializer.Deserialize<MapData>(json, options) 
+                ?? throw new MapLoadException(MapLoadException.InvalidJsonFile);
+            if (data == null) throw new MapLoadException(MapLoadException.FileEmpty + fullPath);
+            MapDataValidator.Validate(data);
 
             // строитель и основные параметры карты
             var (mapW, mapH) = (data.Dimensions[0], data.Dimensions[1]);
             var (playerX, playerY) = (data.Player.Pos[0], data.Player.Pos[1]);
             var playerPos = new Point(playerX, playerY);
-            var playerW = data.Player.Width;
+            var playerW = (double)data.Player.Width;
 
             var builder = new GameMapBuilder(mapW, mapH, playerPos, playerW);
 
-            // музыка
-            var music = data.Music;
-            if (!File.Exists(music))
-                throw new MapLoadException(MapLoadException.NotFoundMusic + music);
-            builder.AddMusic(music);
-
             // платформы
-            foreach (var p in data.Platforms ?? [])
-                builder.AddPlatform(new Point(p.Pos[0], p.Pos[1]), p.Width, p.Height);
+            foreach (var p in data.Platforms ?? []) 
+                builder.AddPlatform(new Point(p.Pos[0], p.Pos[1]), (double)p.Width, (double)p.Height);
 
             // шипы
             foreach (var s in data.Spikes ?? [])
             {
-                try
-                {
                     var direction = ParseDirection(s.Direction);
-                    builder.AddSpike(new Point(s.Pos[0], s.Pos[1]), s.Height, direction);
-                }
-                catch
-                {
-                    throw new MapLoadException(MapLoadException.UnnownDirection + s.Direction);
-                }
+                    builder.AddSpike(new Point(s.Pos[0], s.Pos[1]), (double)s.Height, direction);
             }
 
             // порталы
@@ -66,41 +61,59 @@ namespace Model.Game.FileHandler
             {
                 var velocityX = portal.Mode.DefaultSpeed[0];
                 var velocityJump = portal.Mode.DefaultSpeed[1];
-                var gravity = portal.Mode.Gravity;
+                var gravity = (double)portal.Mode.Gravity;
 
                 MoveMode moveMode;
                 ColorScheme colorScheme;
-                try
-                {
-                    moveMode = ParseMovementMode(portal.Mode.MovementMode);
-                }
-                catch
-                {
-                    throw new MapLoadException(MapLoadException.UnknownMode + portal.Mode.MovementMode);
-                }
-                try
-                {
-                    colorScheme = ParseColorScheme(portal.Mode.ColorScheme);
-                }
-                catch
-                {
-                    throw new MapLoadException(MapLoadException.UnknownColorScheme + portal.Mode.ColorScheme);
-                }
+                moveMode = ParseMovementMode(portal.Mode.MovementMode);
+                colorScheme = ParseColorScheme(portal.Mode.ColorScheme);
 
                 var mode = new GameMode(velocityX, velocityJump, gravity, moveMode, colorScheme);
-                builder.AddPortal(new Point(portal.X, 0), mode);
+                builder.AddPortal(new Point((double)portal.X, 0), mode);
             }
 
             return builder.Build();   
         }
 
-        private static Direction ParseDirection(string parDirectionName) => DirectionExtensions.ToDirection(parDirectionName);
-        private static MoveMode ParseMovementMode(string parModeName) => MoveModeExtencions.ToMode(parModeName);
+        private static Direction ParseDirection(string parDirectionName)
+        {
+            try
+            {
+                var res = DirectionExtensions.ToDirection(parDirectionName);
+                return res;
+            }
+            catch
+            {
+                throw new MapLoadException(MapLoadException.UnnownDirection + parDirectionName);
+            }
+        }
+
+        private static MoveMode ParseMovementMode(string parModeName)  
+        { 
+            try
+            {
+                var res = MoveModeExtencions.ToMode(parModeName);
+                return res;
+            }
+            catch
+            {
+                throw new MapLoadException(MapLoadException.UnknownMode + parModeName);
+            }
+            
+        }
 
         private static ColorScheme ParseColorScheme(string parTypeName)
         {
-            ColorSchemeType type = ColorSchemeTypeExtensions.ToColorSchemeType(parTypeName);
-            return ColorSchemeFactory.Create(type);
+            try
+            {
+                ColorSchemeType type = ColorSchemeTypeExtensions.ToColorSchemeType(parTypeName);
+                var res = ColorSchemeFactory.Create(type);
+                return res;
+            }
+            catch
+            {
+                throw new MapLoadException(MapLoadException.UnknownColorScheme + parTypeName);
+            }
         }
 
 

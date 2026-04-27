@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Color
+namespace Model.Game.GameObjects.Color
 {
     public class ColorScheme
     {
@@ -24,8 +24,8 @@ namespace Model.Game.Color
             BackgroundColor = parBackgroundColor;
         }
 
-        public ColorScheme(ColorScheme parShc) 
-        { 
+        public ColorScheme(ColorScheme parShc)
+        {
             Name = parShc.Name;
             PlayerAndFinishColor = parShc.PlayerAndFinishColor;
             ObstaclesColor = parShc.ObstaclesColor;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Model.Game.Color;
+using Model.Game.GameObjects.Color;
 using Model.Game.Geometry;
 
 namespace Model.Game.GameObjects.Other

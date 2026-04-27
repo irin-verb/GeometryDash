@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Color
+namespace Model.Game.GameObjects.Color
 {
     public static class ColorSchemeFactory
     {
@@ -15,9 +15,9 @@ namespace Model.Game.Color
                 ColorSchemeType.Dark => new ColorScheme(
                     "dark",
                     "#FFFFFF",
-                    "#777777", 
-                    "#00FFFF", 
-                    "#000000"  
+                    "#777777",
+                    "#00FFFF",
+                    "#000000"
                 ),
 
                 ColorSchemeType.Pastel => new ColorScheme(

@@ -27,7 +27,6 @@ namespace Model.Game.Map.Builder
         private Point _playerPosition;
         private double _playerWidth;
 
-        private string? _music;
         private List<GameObject> _platforms = new();
         private List<GameObject> _spikes = new();
         private List<Portal> _portals = new();
@@ -61,14 +60,6 @@ namespace Model.Game.Map.Builder
             _portalCollisionValidator = new GridCollisionValidator(_portalBarriersGrid);
         }
 
-        public GameMapBuilder AddMusic(string parMusic)
-        {
-            if (_music != null)
-                throw new MapInitException(MapInitException.DefinedMusic);
-            _music = parMusic;
-            return this;
-        }
-
         public GameMapBuilder AddPlatform(Point parPosition, double parWidth, double parHeight)
         {
             var platform = _factory.CreatePlatform(parPosition, parWidth, parHeight);
@@ -96,6 +87,18 @@ namespace Model.Game.Map.Builder
             return this;
         }
 
+        public GameMap Build()
+        {
+            Validate();
+            var tempPlayer = _factory.CreateSquare(_playerPosition, _playerWidth);
+            var mode = FindStartPortalMode(tempPlayer);
+            var player = (Player)_factory.CreatePlayer(_playerPosition, _playerWidth, mode);
+            _barriersCollisionValidator.ValidateNoCollisions(player);
+
+            IEnumerable<GameObject> allBarriers = new GameObject[] { _upperBorder, _lowerBorder, _finish }.Concat(_platforms).Concat(_spikes);
+            return new GameMap(_mapWidth, _mapHeight, player, _portals, allBarriers.ToList());
+        }
+
         private GameMode FindStartPortalMode(GeometryObject parPlayer)
         {
             Portal? res = null;
@@ -113,17 +116,16 @@ namespace Model.Game.Map.Builder
             return res.GameMode;
         }
 
-        public GameMap Build()
+        private void Validate()
         {
-            MapDefinitionValidator.Validate(_music, _platforms, _spikes, _portals);
-            var tempPlayer = _factory.CreateSquare(_playerPosition, _playerWidth);
-            var mode = FindStartPortalMode(tempPlayer);
-            var player = (Player)_factory.CreatePlayer(_playerPosition, _playerWidth, mode);
-            _barriersCollisionValidator.ValidateNoCollisions(player);
-
-            IEnumerable<GameObject> allBarriers = new GameObject[] { _upperBorder, _lowerBorder, _finish }.Concat(_platforms).Concat(_spikes);
-            return new GameMap(_mapWidth, _mapHeight, player, _portals, allBarriers.ToList());
+            if (!_platforms.Any())
+                throw new MapInitException(MapInitException.NotDefinedPlatforms);
+            if (!_spikes.Any())
+                throw new MapInitException(MapInitException.NotDefinedSpikes);
+            if (!_portals.Any())
+                throw new MapInitException(MapInitException.NotDefinedPortals);
         }
+        
  
     }
 }

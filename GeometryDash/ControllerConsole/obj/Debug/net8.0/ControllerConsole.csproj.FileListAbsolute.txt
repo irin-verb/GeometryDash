@@ -40,3 +40,4 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\View.pdb
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\Controll.8A129C4A.Up2Date
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\obj\Debug\net8.0\ref\ControllerConsole.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ControllerConsole\bin\Debug\net8.0\Resourses\map.json

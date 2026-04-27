@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Model.Game.GameObjects.Other
 {
-    public class MoveModeExtencions
+    public static class MoveModeExtencions
     {
         public static MoveMode ToMode(string parStr)
         {

@@ -5,14 +5,16 @@ namespace GeometryDash
 {
     class Program
     {
-        static void Main(string[] args)
+
+    static void Main(string[] args)
         {
             Console.Title = "Geometry Dash";
             //new ControllerConsole.Meta.MainMenuConsoleController().ProcessMessages();
             //Console.ReadKey();
+
             try
             {
-                var map = GameMapLoader.Load("map.json");
+                var map = GameMapLoader.Load();
             }
             catch (Exception ex)
             {
@@ -37,7 +39,7 @@ namespace GeometryDash
             //{
             //    Console.WriteLine(point.X.ToString() + " " + point.Y.ToString());
             //}
-            
+
         }
     }
 }

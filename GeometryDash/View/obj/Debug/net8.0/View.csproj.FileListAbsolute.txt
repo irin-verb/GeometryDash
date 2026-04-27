@@ -28,3 +28,4 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\View\obj\Debug\net8.0\View.d
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\View\obj\Debug\net8.0\refint\View.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\View\obj\Debug\net8.0\View.pdb
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\View\obj\Debug\net8.0\ref\View.dll
+C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\View\bin\Debug\net8.0\Resourses\map.json

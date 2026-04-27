@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Game.Color
+namespace Model.Game.GameObjects.Color
 {
     public static class ColorSchemeTypeExtensions
     {
