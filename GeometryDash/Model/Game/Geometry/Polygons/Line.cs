@@ -26,6 +26,7 @@ namespace Model.Game.Geometry.Polygons
         protected override bool IsInside(Point parPoint)
             => GeometryUtils.IsPointCrossLine(parPoint, Position, EndPosition);
 
-        public override GeometryObject Copy() => new Line(this); 
+        public override GeometryObject Copy() => new Line(this);
+
     }
 }

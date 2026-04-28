@@ -6,7 +6,24 @@ using System.Threading.Tasks;
 
 namespace Controller
 {
-    public class Controller
+    public abstract class Controller
     {
+        /// <summary>
+        /// Необходимость перейти на предыдущий экран
+        /// </summary>
+        public event Action? NeedGoBack = null;
+
+        /// <summary>
+        /// Запуск раздела программы
+        /// </summary>
+        public abstract void Start();
+
+        /// <summary>
+        /// Перейти на предыдущий экран
+        /// </summary>
+        protected void GoBack()
+        {
+            NeedGoBack?.Invoke();
+        }
     }
 }

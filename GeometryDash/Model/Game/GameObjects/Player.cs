@@ -11,7 +11,7 @@ namespace Model.Game.GameObjects
 {
     public class Player : GameObject
     {
-        // СОСТОЯНИЯ ИГРОКА
+        public bool IsAlive { get; private set; } = true;
         public double CurrSpeedY { get; private set; } = 0;
         public GameMode GameMode { get; private set; }
 
@@ -22,9 +22,31 @@ namespace Model.Game.GameObjects
         }
         public Player(Player parPl) : base(parPl)
         {
+            IsAlive = parPl.IsAlive;
             CurrSpeedY = parPl.CurrSpeedY;
             GameMode = parPl.GameMode.Copy();
         }
+
+        public void ChangeMode(GameMode parMode) 
+        { 
+            GameMode = parMode;
+        }
+
+        public void Kill()
+        {
+            IsAlive = false;
+        }
+
+        public Point Move(double parTime)
+        {
+            // равномерное по X
+            var x = Shape.Position.X + GameMode.SpeedX;
+            // равноускоренное по Y
+            CurrSpeedY += GameMode.Gravity * parTime;
+            var y = Shape.Position.Y + CurrSpeedY * parTime;
+
+            return new Point(x, y);
+        } 
 
         public void Jump()
         {

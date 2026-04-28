@@ -4,74 +4,99 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Meta
+namespace Model.Menu
 {
+    /// <summary>
+    /// Меню игры
+    /// </summary>
     public class Menu
     {
-        private Menu _parent = null;
-        private Dictionary<int, MenuItem> _items = new Dictionary<int, MenuItem>();
-        private Dictionary<int, MenuItem> _orderedItems = new Dictionary<int, MenuItem>();
-        private MenuItem _lastSelectedItem = null;
-        private int _selectedItemIndex = -1;
-        public string Name { get; private set; }
-        public MenuItem[] Items
-        {
-            get
-            {
-                return _items.Values.ToArray();
-            }
-        }
-        public MenuItem this[int parId]
-        {
-            get
-            {
-                return _items[parId];
-            }
-        }
-        public Menu(string parName, Menu parParent = null)
-        {
-            Name = parName;
-            _parent = parParent;
-        }
-        public void AddMenuItem(MenuItem parMenuItem)
-        {
-            _items.Add(parMenuItem.Id, parMenuItem);
-            _orderedItems.Add(_orderedItems.Count, parMenuItem);
-        }
-        public void SetMenuItemStatus(int parId, MenuItem.Statuses parStatus)
-        {
-            MenuItem menuItem = _items[parId];
-            if (parStatus == MenuItem.Statuses.Focused || parStatus == MenuItem.Statuses.Selected)
-            {
-                if (_lastSelectedItem != null)
-                    _lastSelectedItem.Status = MenuItem.Statuses.None;
-                _lastSelectedItem = menuItem;
-            }
-            menuItem.Status = parStatus;
-        }
-        public void EnterSelectedItem()
-        {
-            if (_selectedItemIndex == -1)
-                return;
-            SetMenuItemStatus(_orderedItems[_selectedItemIndex].Id, MenuItem.Statuses.Selected);
-        }
-        public void SelectNextItem()
-        {
-            if (_selectedItemIndex == -1 || _selectedItemIndex == _orderedItems.Count - 1)
-                _selectedItemIndex = 0;
-            else
-                _selectedItemIndex++;
+        /// <summary>
+        /// Необходимость перерисовки
+        /// </summary>
+        public event Action? NeedRedraw = null;
 
-            SetMenuItemStatus(_orderedItems[_selectedItemIndex].Id, MenuItem.Statuses.Focused);
-        }
-        public void SelectPrevItem()
-        {
-            if (_selectedItemIndex == -1 || _selectedItemIndex == 0)
-                _selectedItemIndex = _orderedItems.Count - 1;
-            else
-                _selectedItemIndex--;
+        /// <summary>
+        /// Пункты меню
+        /// </summary>
+        private readonly Dictionary<int, MenuItem> _items = new();
 
-            SetMenuItemStatus(_orderedItems[_selectedItemIndex].Id, MenuItem.Statuses.Focused);
+        /// <summary>
+        /// Индекс выделенного пункта меню
+        /// </summary>
+        public int FocusedItemIndex { get; protected set; } = -1;
+
+        /// <summary>
+        /// Пункты меню
+        /// </summary>
+        public IList<MenuItem> Items => _items.Values.ToList();
+
+        /// <summary>
+        /// Индексатор для получения пункта меню
+        /// </summary>
+        /// <param name="parID">Индекс пункта меню</param>
+        /// <returns>Пункт меню с указанным индексом</returns>
+        public MenuItem this[int parID]
+        {
+            get => _items[parID];
+        }
+
+        /// <summary>
+        /// Добавление пункта меню
+        /// </summary>
+        /// <param name="parMenuItem">Пункт меню</param>
+        protected void AddItem(MenuItem parMenuItem)
+        {
+            _items.Add(parMenuItem.ID, parMenuItem);
+        }
+
+        /// <summary>
+        /// Выделение предыдущего пункта меню
+        /// </summary>
+        public void FocusPreviousItem()
+        {
+            int focusedItemIndex = FocusedItemIndex;
+            FocusedItemIndex = FocusedItemIndex > 0 ? FocusedItemIndex - 1 : _items.Count - 1;
+
+            _items[FocusedItemIndex].State = MenuItemState.Focused;
+            _items[focusedItemIndex].State = MenuItemState.Normal;
+
+            NeedRedraw?.Invoke();
+        }
+
+        /// <summary>
+        /// Выделение следующего пункта меню
+        /// </summary>
+        public void FocusNextItem()
+        {
+            int focusedItemIndex = FocusedItemIndex;
+            FocusedItemIndex = FocusedItemIndex < _items.Count - 1 ? FocusedItemIndex + 1 : 0;
+
+            _items[FocusedItemIndex].State = MenuItemState.Focused;
+            _items[focusedItemIndex].State = MenuItemState.Normal;
+
+            NeedRedraw?.Invoke();
+        }
+
+        /// <summary>
+        /// Выделение пункта меню по индексу
+        /// </summary>
+        /// <param name="parID">Индекс пункта меню</param>
+        public void FocusItemByID(int parID)
+        {
+            FocusedItemIndex = Items.IndexOf(this[parID]);
+
+            _items[FocusedItemIndex].State = MenuItemState.Focused;
+
+            NeedRedraw?.Invoke();
+        }
+
+        /// <summary>
+        /// Выбрать выделенный пункт меню
+        /// </summary>
+        public void SelectFocusedItem()
+        {
+            _items[FocusedItemIndex].State = MenuItemState.Selected;
         }
     }
 }

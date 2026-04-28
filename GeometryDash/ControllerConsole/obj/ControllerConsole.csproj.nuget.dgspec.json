@@ -104,7 +104,14 @@
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
-            "projectReferences": {}
+            "projectReferences": {
+              "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj": {
+                "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj"
+              },
+              "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj": {
+                "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj"
+              }
+            }
           }
         },
         "warningProperties": {
@@ -235,6 +242,9 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
+              "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj": {
+                "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj"
+              },
               "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj": {
                 "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj"
               }

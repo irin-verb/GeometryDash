@@ -1,4 +1,5 @@
-﻿using Model.Game.FileHandler;
+﻿using ControllerConsole.Menu;
+using Model.Game.FileHandler;
 using Model.Game.GameObjects;
 
 namespace GeometryDash
@@ -8,22 +9,25 @@ namespace GeometryDash
 
     static void Main(string[] args)
         {
-            Console.Title = "Geometry Dash";
+            //Console.Title = "Geometry Dash";
             //new ControllerConsole.Meta.MainMenuConsoleController().ProcessMessages();
             //Console.ReadKey();
 
-            try
-            {
-                var map = GameMapLoader.Load();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-            }
-            finally
-            {
-                Console.ReadKey();
-            }
+            new MenuControllerConsole().Start();
+
+
+            //try
+            //{
+            //    var map = GameMapLoader.Load();
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine(ex.ToString());
+            //}
+            //finally
+            //{
+            //    Console.ReadKey();
+            //}
 
 
             //Platform platform = new Platform(0, 0, 10, 5);

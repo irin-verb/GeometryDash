@@ -4,56 +4,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Meta
+namespace Model.Menu
 {
+    /// <summary>
+    /// Пункт меню
+    /// </summary>
     public class MenuItem
     {
-        public enum Statuses : int
+        /// <summary>
+        /// Выбор пункта меню
+        /// </summary>
+        public event Action? Selected = null;
+
+        /// <summary>
+        /// Состояние пункта меню
+        /// </summary>
+        private MenuItemState _state = MenuItemState.Normal;
+
+        /// <summary>
+        /// ID пункта меню
+        /// </summary>
+        public int ID { get; private set; }
+
+        /// <summary>
+        /// Имя пункта меню
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Состояние пункта меню
+        /// </summary>
+        public MenuItemState State
         {
-            Selected,
-            Focused,
-            Disabled,
-            None
-        }
-
-        public delegate void dNeedRedraw();
-        public delegate void dEnter();
-
-        public event dNeedRedraw NeedRedraw = null;
-        public event dEnter Enter = null;
-
-        private Statuses _status = Statuses.None;
-
-        public string Name { get; private set; }
-
-        public Statuses Status
-        {
-            get => _status;
+            get => _state;
             set
             {
-                _status = value;
-                NeedRedraw?.Invoke();
-                if (_status == Statuses.Selected)
-                    ProcessEnter();
+                _state = value;
+                if (_state == MenuItemState.Selected)
+                {
+                    Selected?.Invoke();
+                    _state = MenuItemState.Focused;
+                }
             }
         }
 
-        protected void CallEnterEvent()
+        /// <summary>
+        /// Создаёт пункт меню с заданным именем и ID
+        /// </summary>
+        /// <param name="parID">ID пункта меню</param>
+        /// <param name="parName">Имя пункта меню</param>
+        public MenuItem(int parID, string parName)
         {
-            Enter?.Invoke();
-        }
-        protected virtual void ProcessEnter()
-        {
-            CallEnterEvent();
-        }
-
-
-        public int Id { get; private set; }
-        public MenuItem(int parId, string parName)
-        {
-            Id = parId;
+            ID = parID;
             Name = parName;
-            Status = Statuses.None;
         }
+
     }
 }

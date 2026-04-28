@@ -16,6 +16,7 @@ namespace Model.Game.GameObjects.Color
                     "dark",
                     "#FFFFFF",
                     "#777777",
+                    "#777777",
                     "#00FFFF",
                     "#000000"
                 ),
@@ -23,6 +24,7 @@ namespace Model.Game.GameObjects.Color
                 ColorSchemeType.Pastel => new ColorScheme(
                     "pastel",
                     "#FFD1DC",
+                    "#C1E1C1",
                     "#C1E1C1",
                     "#AEC6CF",
                     "#FFFACD"
@@ -32,6 +34,7 @@ namespace Model.Game.GameObjects.Color
                     "rainbow",
                     "#FF0000",
                     "#00FF00",
+                    "#00FF00",
                     "#0000FF",
                     "#FFFF00"
                 ),
@@ -39,6 +42,7 @@ namespace Model.Game.GameObjects.Color
                 ColorSchemeType.Cianic => new ColorScheme(
                     "cianic",
                     "#E0FFFF",
+                    "#5F9EA0",
                     "#5F9EA0",
                     "#00CED1",
                     "#002B36"

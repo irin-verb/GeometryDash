@@ -33,8 +33,6 @@ namespace Model.Game.Map.Builder
 
         private MapGrid _physicalBarriersGrid;
         private MapGrid _portalBarriersGrid;
-        private GridCollisionValidator _barriersCollisionValidator;
-        private GridCollisionValidator _portalCollisionValidator;
 
         public GameMapBuilder(double parWidth, double parHeight, Point parPlayerPosition, double parPlayerWidth)
         {
@@ -55,15 +53,12 @@ namespace Model.Game.Map.Builder
             _physicalBarriersGrid.Add(_upperBorder);
             _physicalBarriersGrid.Add(_lowerBorder);
             _portalBarriersGrid.Add(_finish);
-
-            _barriersCollisionValidator = new GridCollisionValidator(_physicalBarriersGrid);
-            _portalCollisionValidator = new GridCollisionValidator(_portalBarriersGrid);
         }
 
         public GameMapBuilder AddPlatform(Point parPosition, double parWidth, double parHeight)
         {
             var platform = _factory.CreatePlatform(parPosition, parWidth, parHeight);
-            _barriersCollisionValidator.ValidateNoCollisions(platform);
+            CheckCollisions(platform, _physicalBarriersGrid);
             _platforms.Add(platform);
             _physicalBarriersGrid.Add(platform);
             return this;
@@ -72,7 +67,7 @@ namespace Model.Game.Map.Builder
         public GameMapBuilder AddSpike(Point parPosition, double parHight, Direction parDirection)
         { 
             var spike = _factory.CreateSpike(parPosition, parHight, parDirection);
-            _barriersCollisionValidator.ValidateNoCollisions(spike);
+            CheckCollisions(spike, _physicalBarriersGrid);
             _spikes.Add(spike);
             _physicalBarriersGrid.Add(spike);
             return this;
@@ -81,22 +76,27 @@ namespace Model.Game.Map.Builder
         public GameMapBuilder AddPortal(Point parPosition, GameMode parMode)
         {
             var portal = _factory.CreatePortal(parPosition, parMode);
-            _portalCollisionValidator.ValidateNoCollisions(portal);
+            CheckCollisions(portal, _portalBarriersGrid);
             _portals.Add((Portal)portal);
             _portalBarriersGrid.Add(portal);
             return this;
         }
 
-        public GameMap Build()
+        public PhysicsMap Build()
         {
             Validate();
             var tempPlayer = _factory.CreateSquare(_playerPosition, _playerWidth);
             var mode = FindStartPortalMode(tempPlayer);
             var player = (Player)_factory.CreatePlayer(_playerPosition, _playerWidth, mode);
-            _barriersCollisionValidator.ValidateNoCollisions(player);
-
+            CheckCollisions(player, _physicalBarriersGrid);
             IEnumerable<GameObject> allBarriers = new GameObject[] { _upperBorder, _lowerBorder, _finish }.Concat(_platforms).Concat(_spikes);
-            return new GameMap(_mapWidth, _mapHeight, player, _portals, allBarriers.ToList());
+            return new PhysicsMap(_mapWidth, _mapHeight, player, _portals, allBarriers.ToList());
+        }
+
+        private static void CheckCollisions(GameObject parObj, MapGrid parGrid)
+        {
+            var (valid, obj) = PhysicsMap.ValidateNoCollisions(parObj, parGrid);
+            if (!valid) throw new MapInitException($"{MapInitException.ObjectCollision}{parObj} <-> {obj}");
         }
 
         private GameMode FindStartPortalMode(GeometryObject parPlayer)

@@ -56,7 +56,6 @@ namespace Model.Game.Geometry.Polygons
         }
         public abstract GeometryObject Copy();
         protected abstract bool IsInside(Point parPoint);
-
         public IntersectionType GetIntersection(GeometryObject parObj)
         {
             // грубая проверка

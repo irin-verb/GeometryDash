@@ -11,6 +11,7 @@
   ],
   "portals": [
     {
+      "x": 0,
       "mode": {
         "default_speed": [ 400, 650 ],
         "gravity": -1000,
@@ -19,7 +20,7 @@
       }
     },
     {
-      "x": 2000,
+      "x": 600,
       "mode": {
         "default_speed": [ 20, -5 ],
         "gravity": 300,

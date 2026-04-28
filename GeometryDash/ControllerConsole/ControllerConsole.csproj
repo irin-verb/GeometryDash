@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Game\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Controller\Controller.csproj" />
     <ProjectReference Include="..\ViewConsole\ViewConsole.csproj" />
   </ItemGroup>

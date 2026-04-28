@@ -1,0 +1,42 @@
+Параметры методов:
+	par
+	ref
+	out
+Класс:
+	типы внутри класса
+	константы private const float
+	поля private _field
+	события Pascal
+	свойства public Field
+	конструкторы, деструкторы
+	методы
+	обработчики событий
+
+dДелегат
+IИнтерфейс
+
+
+ОБЯЗАТЕЛЬНЫЕ
+
+МОДЕЛЬ
+Game
+GameResult
+Records
+MainMenu
+Rules
+Pause
+
+ВИД
+Menu	ConsoleView, Menu	WindowsView		ГЛАВН М и ПАУЗА
+Info	ConsoleView, Info	WindowsView		ПРАВИЛА и РЕКОРДЫ             
+GameResult	ConsoleView, Game	ResultWindowsView
+Game	ConsoleView, Game	WindowsView
+
+КОНТРОЛЛЕР
+MainMenu	ConsoleController, MainMenu	WindowsController
+Records	ConsoleController, Records	WindowsController
+Rules	ConsoleController, Rules	WindowsController
+Pause	ConsoleController, Pause	WindowsController
+GameResult	ConsoleController, GameResult	WindowsController
+Game	ConsoleController, Game	WindowsController
+

@@ -10,16 +10,18 @@ namespace Model.Game.GameObjects.Color
     {
         public string Name { get; }
         public string PlayerAndFinishColor { get; }
-        public string ObstaclesColor { get; } // платформы, шипы, границы
+        public string SpikeAndBorderColor { get; } 
+        public string PlatformColor {  get; } 
         public string PortalColor { get; }
         public string BackgroundColor { get; }
 
 
-        public ColorScheme(string parName, string parPlayerAndFinishColor, string parObstaclesColor, string parPortalColor, string parBackgroundColor)
+        public ColorScheme(string parName, string parPlayerAndFinishColor, string parSpikeAndBorderColor, string parPlatformColor, string parPortalColor, string parBackgroundColor)
         {
             Name = parName;
             PlayerAndFinishColor = parPlayerAndFinishColor;
-            ObstaclesColor = parObstaclesColor;
+            SpikeAndBorderColor = parSpikeAndBorderColor;
+            PlatformColor = parPlatformColor;
             PortalColor = parPortalColor;
             BackgroundColor = parBackgroundColor;
         }
@@ -28,7 +30,8 @@ namespace Model.Game.GameObjects.Color
         {
             Name = parShc.Name;
             PlayerAndFinishColor = parShc.PlayerAndFinishColor;
-            ObstaclesColor = parShc.ObstaclesColor;
+            SpikeAndBorderColor = parShc.SpikeAndBorderColor;
+            PlatformColor = parShc.PlatformColor;
             PortalColor = parShc.PortalColor;
             BackgroundColor = parShc.BackgroundColor;
         }

@@ -41,6 +41,7 @@
   },
   "projectFileDependencyGroups": {
     "net8.0": [
+      "Model >= 1.0.0",
       "View >= 1.0.0"
     ]
   },
@@ -77,6 +78,9 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
+            "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj": {
+              "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Model.csproj"
+            },
             "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj": {
               "projectPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\View\\View.csproj"
             }

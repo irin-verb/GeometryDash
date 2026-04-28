@@ -3,7 +3,6 @@ using Model.Game.GameObjects;
 using Model.Game.GameObjects.Color;
 using Model.Game.GameObjects.Other;
 using Model.Game.Geometry;
-using Model.Game.Map;
 using Model.Game.Map.Builder;
 using System;
 using System.Collections.Generic;
@@ -19,9 +18,9 @@ namespace Model.Game.FileHandler
     public static class GameMapLoader
     {
         private static string _fileName = "map.json";
-        private static string _resoursesFolder = "Resourses";
+        private static string _resoursesFolder = "Files";
 
-        public static GameMap Load()
+        public static PhysicsMap Load()
         {
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
             string fullPath = Path.Combine(baseDirectory, _resoursesFolder, _fileName);

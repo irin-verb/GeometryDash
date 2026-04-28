@@ -4,27 +4,24 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Model.Meta
+namespace Model.Menu
 {
+    /// <summary>
+    /// Главное меню игры
+    /// </summary>
     public class MainMenu : Menu
     {
-        public enum MenuIds : int
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        public MainMenu()
         {
-            PLay,
-            Rules,
-            Records,
-            Exit
-        }
-        public MainMenu() : base("Главное меню")
-        {
-            AddMenuItem(new MenuItem((int)MenuIds.PLay, "Играть"));
-            AddMenuItem(new MenuItem((int)MenuIds.Rules, "Правила"));
-            AddMenuItem(new MenuItem((int)MenuIds.Records, "Рекорды"));
-            AddMenuItem(new MenuItem((int)MenuIds.Exit, "Выход"));
+            AddItem(new MenuItem((int)MainMenuItem.Play, MainMenuItem.Play.ToDescription()));
+            AddItem(new MenuItem((int)MainMenuItem.Help, MainMenuItem.Help.ToDescription()));
+            AddItem(new MenuItem((int)MainMenuItem.Records, MainMenuItem.Records.ToDescription()));
+            AddItem(new MenuItem((int)MainMenuItem.Exit, MainMenuItem.Exit.ToDescription()));
 
-            //SetMenuItemStatus((int)MenuIds.New, MenuItem.Statuses.Focused);
-            SetMenuItemStatus((int)MenuIds.Rules, MenuItem.Statuses.Disabled);
-            SelectNextItem();
+            FocusItemByID((int)MainMenuItem.Play);
         }
     }
 }
