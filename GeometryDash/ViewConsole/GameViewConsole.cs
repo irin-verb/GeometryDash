@@ -34,16 +34,20 @@ namespace ViewConsole
 
         public override void Draw()
         {
-            Console.Clear();
+            //Console.Clear();
 
             var player = GameInstance.Map.Player;
             var conv = new ScreenConverter(
                 player.Shape.Position, player.Shape.FastBounds.ToSizes().Height,
                 _widthScaleFactor, _heightScaleFactor, WINDOW_WIDTH, WINDOW_HEIGHT
-                ); 
+                );
 
             DrawBackground();
-            //DrawGameObjects(GameInstance.Map.GetCameraObjects(), conv);
+            var objs = GameInstance.Map.GetCameraObjects();
+            foreach (var obj in objs)
+            {
+                DrawGameObject(obj, conv);
+            }
             DrawGameObject(player, conv);
 
             Console.SetCursorPosition(0, 0);
@@ -61,13 +65,6 @@ namespace ViewConsole
             Console.ResetColor();
         }
 
-        private void DrawGameObjects(ImmutableList<GameObject> parObjs, ScreenConverter parConverter)
-        {
-            foreach ( var obj in parObjs )
-            {
-                DrawGameObject(obj, parConverter);
-            }
-        }
 
         /// <summary>
         /// Рисование игрового объекта
@@ -84,10 +81,11 @@ namespace ViewConsole
             DrawGeometryObject(shape, color, parConv);
         }
 
+
         private void DrawGeometryObject(GeometryObject parObj, ConsoleColor parColor, ScreenConverter parConv)
         {
             // переводим вершины в экранные координаты
-            var screenPoints = parObj.Corners .Select(p => parConv.ToScreenPoint(p)).ToList();
+            var screenPoints = parObj.Corners.Select(p => parConv.ToScreenPoint(p)).ToList();
 
             if (screenPoints.Count < 2) return;
 
@@ -100,53 +98,32 @@ namespace ViewConsole
                 return;
             }
 
-            FillPolygon(screenPoints);
+            var absPos = new Point(parObj.FastBounds.Left, parObj.FastBounds.Bottom);
+            var pos = parConv.ToScreenPoint(absPos);
+            var absSizes = parObj.FastBounds.ToSizes();
+            var sizes = parConv.ToScreenSize(absSizes.Width, absSizes.Height);
+            DrawRectangle(pos.X, pos.Y, sizes.W, sizes.H);
+
             Console.ResetColor();
         }
 
-        private void FillPolygon(List<(int X, int Y)> parPoints)
-        {
-            int minY = Math.Max(parPoints.Min(p => p.Y), 0);
-            int maxY = Math.Min(parPoints.Max(p => p.Y), WINDOW_HEIGHT - 1);
-            for (int y = minY; y <= maxY; y++)
-            {
-                var intersections = GetScanlineIntersections(parPoints, y);
-                DrawScanline(y, intersections);
-            }
-        }
 
-        private List<int> GetScanlineIntersections(List<(int X, int Y)> parPoints, int parY)
+        /// <summary>
+        /// Рисование прямоугольника
+        /// </summary>
+        /// <param name="parX">Позиция по оси X</param>
+        /// <param name="parY">Позиция по оси Y</param>
+        /// <param name="parWidth">Ширина</param>
+        /// <param name="parHeight">Высота</param>
+        private void DrawRectangle(int parX, int parY, int parWidth, int parHeight)
         {
-            var intersections = new List<int>();
-            for (int i = 0; i < parPoints.Count; i++)
+            for (int i = 0; i < parHeight; i++)
             {
-                var p1 = parPoints[i];
-                var p2 = parPoints[(i + 1) % parPoints.Count];
-                // проверяем пересечение горизонтальной линии y с ребром
-                if ((p1.Y <= parY && p2.Y > parY) || (p2.Y <= parY && p1.Y > parY))
+                if (parY + i >= 0 && parY + i < WINDOW_HEIGHT)
                 {
-                    double t = (double)(parY - p1.Y) / (p2.Y - p1.Y);
-                    int x = (int)(p1.X + t * (p2.X - p1.X));
-                    intersections.Add(x);
+                    Console.SetCursorPosition(parX, parY + i);
+                    Console.Write(new string('#', Math.Min(parWidth, WINDOW_WIDTH - parX)));
                 }
-            }
-            intersections.Sort();
-            return intersections;
-        }
-
-        private void DrawScanline(int parY, List<int> parIntersections)
-        {
-            for (int i = 0; i < parIntersections.Count; i += 2)
-            {
-                if (i + 1 >= parIntersections.Count) break;
-                int xStart = parIntersections[i];
-                int xEnd = parIntersections[i + 1];
-                if (xEnd < 0 || xStart >= WINDOW_WIDTH)
-                    continue;
-                xStart = Math.Max(0, xStart);
-                xEnd = Math.Min(WINDOW_WIDTH - 1, xEnd);
-                Console.SetCursorPosition(xStart, parY);
-                Console.Write(new string('#', xEnd - xStart + 1));
             }
         }
 

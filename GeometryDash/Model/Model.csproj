@@ -7,16 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Files\records.json" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Files\records.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="Files\map.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

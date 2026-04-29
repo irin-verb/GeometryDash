@@ -36,7 +36,7 @@ namespace Model.Menu.Records
         /// <summary>
         /// Название файла с рекордами
         /// </summary>
-        public const string RECORDS_FILE_NAME = "records.json";
+        public const string RECORDS_FILE_NAME = "Files/records.json";
 
         /// <summary>
         /// Максимальное количество хранимых рекордов

@@ -20,7 +20,6 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\obj\Debug\net8.0\
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\obj\Debug\net8.0\refint\Controller.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\obj\Debug\net8.0\Controller.pdb
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\obj\Debug\net8.0\ref\Controller.dll
-C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\bin\Debug\net8.0\Files\records.json
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\bin\Debug\net8.0\Files\map.json
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\bin\Debug\net8.0\Model.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\Controller\bin\Debug\net8.0\View.dll

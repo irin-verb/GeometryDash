@@ -17,7 +17,15 @@ namespace GeometryDashWPFLauncher
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            new MenuControllerWPF().Start();
+            try
+            {
+                new MenuControllerWPF().Start();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                Console.ReadKey();
+            }
         }
     }
 

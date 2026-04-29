@@ -1,6 +1,6 @@
 {
 "dimensions": [1000, 1000], 
-  "player": { "pos": [0, 0], "width": 90 },
+  "player": { "pos": [0, 0], "width": 30 },
   "platforms": [
     { "pos": [256, 64], "width": 128, "height": 16 },
     { "pos": [512, 96], "width": 64, "height": 16 }

@@ -163,6 +163,20 @@ namespace Model.Game.Geometry.Polygons
             return res;
         }
 
+        /// <summary>
+        /// Строковое представление
+        /// </summary>
+        /// <returns>Строка</returns>
+        public override string ToString()
+        {
+            var res = "(" + FastBounds.ToString() + "): ";
+            foreach (Point p in Corners)
+            {
+                res += p.ToString() + " ";
+            }
+            return res;
+        }
+
     }
 
 }

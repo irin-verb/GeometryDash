@@ -111,5 +111,14 @@ namespace Model.Game.Geometry
             return new Bounds(minX, maxX, minY, maxY);
         }
 
+        /// <summary>
+        /// Строковое представление
+        /// </summary>
+        /// <returns>Строка</returns>
+        public override string ToString()
+        {
+            return "x[" + Left.ToString() + "-" +  Right.ToString() + "] y[" + Bottom.ToString() + "-" + Top.ToString() + "]";
+        }
+
     }
 }

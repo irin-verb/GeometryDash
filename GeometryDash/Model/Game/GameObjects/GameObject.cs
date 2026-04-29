@@ -93,5 +93,14 @@ namespace Model.Game.GameObjects
             return type == IntersectionType.Inside || type == IntersectionType.Cross;
         }
 
+        /// <summary>
+        /// Строковое представление
+        /// </summary>
+        /// <returns>Строка</returns>
+        public override string ToString()
+        {
+            return GetType().Name + " " + Shape.ToString();
+        }
+
     }
 }

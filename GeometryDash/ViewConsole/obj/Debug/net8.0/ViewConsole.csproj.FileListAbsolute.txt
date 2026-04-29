@@ -32,5 +32,4 @@ C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\obj\Debug\net8.0
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\obj\Debug\net8.0\refint\ViewConsole.dll
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\obj\Debug\net8.0\ViewConsole.pdb
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\obj\Debug\net8.0\ref\ViewConsole.dll
-C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\bin\Debug\net8.0\Files\records.json
 C:\Users\irver\Desktop\GD\GeometryDash\GeometryDash\ViewConsole\bin\Debug\net8.0\Files\map.json

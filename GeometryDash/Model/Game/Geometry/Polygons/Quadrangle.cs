@@ -84,8 +84,8 @@ namespace Model.Game.Geometry.Polygons
         {
             yield return parPosition;
             yield return parPosition + new Point(parWidth, 0);
-            yield return parPosition + new Point(0, parHight);
             yield return parPosition + new Point(parWidth, parHight);
+            yield return parPosition + new Point(0, parHight);
         }
 
     }

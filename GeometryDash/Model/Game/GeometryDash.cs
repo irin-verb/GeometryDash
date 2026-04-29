@@ -20,7 +20,7 @@ namespace Model.Game
         /// <summary>
         /// Целевая частота кадров
         /// </summary>
-        private const int TARGET_FRAME_RATE = 60;
+        private const int TARGET_FRAME_RATE = 30;
 
         /// <summary>
         /// Время кадра (мс)
