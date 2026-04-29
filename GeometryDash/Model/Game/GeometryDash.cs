@@ -177,7 +177,6 @@ namespace Model.Game
             {
                 EndGame();
             }
-                
         }
 
         /// <summary>

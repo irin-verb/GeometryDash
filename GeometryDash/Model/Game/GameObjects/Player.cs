@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using Model.Game.GameObjects.Other;
@@ -20,9 +21,14 @@ namespace Model.Game.GameObjects
         public bool IsAlive { get; private set; } = true;
 
         /// <summary>
+        /// Игрок может прыгать
+        /// </summary>
+        public bool CanJump { get; private set; }
+
+        /// <summary>
         /// Текущая скорость по Y
         /// </summary>
-        public double CurrSpeedY { get; private set; } = 0;
+        public double CurrSpeedY { get; private set; }
 
         /// <summary>
         /// Текущий режим игры
@@ -40,7 +46,29 @@ namespace Model.Game.GameObjects
         public Player(Point parPosition, double parWidth, GameMode parMode, Point parMinCoord, Point parMaxCoord) 
             : base(new Quadrangle(parPosition, parMinCoord, parMaxCoord, parWidth, parWidth))
         {
-            GameMode = parMode;
+            CurrSpeedY = 0;
+            GameMode = parMode.Copy();
+            CanJump = (GameMode.MoveMode == MoveMode.Flight);
+        }
+
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="parPosition">Координаты</param>
+        /// <param name="parWidth">Ширина</param>
+        /// <param name="parMode">Режим игры</param>
+        /// <param name="parMinCoord">Минимальная точка координатной плоскости</param>
+        /// <param name="parMaxCoord">Максимальная точка координатной плоскости</param>
+        /// <param name="parIsAlive">Игрок жив</param>
+        /// <param name="parCanJump">Игрок может прыгать</param>
+        /// <param name="parCurrSpeedY">Текущая скорость игрока</param>
+        public Player(Point parPosition, double parWidth, GameMode parMode, Point parMinCoord, Point parMaxCoord, bool parIsAlive, bool parCanJump, double parCurrSpeedY)
+            : base(new Quadrangle(parPosition, parMinCoord, parMaxCoord, parWidth, parWidth))
+        {
+            CurrSpeedY = parCurrSpeedY;
+            GameMode = parMode.Copy();
+            CanJump = parCanJump;
+            IsAlive = parIsAlive;
         }
 
         /// <summary>
@@ -50,6 +78,7 @@ namespace Model.Game.GameObjects
         public Player(Player parPl) : base(parPl)
         {
             IsAlive = parPl.IsAlive;
+            CanJump = parPl.CanJump;
             CurrSpeedY = parPl.CurrSpeedY;
             GameMode = parPl.GameMode.Copy();
         }
@@ -61,6 +90,7 @@ namespace Model.Game.GameObjects
         public void ChangeMode(GameMode parMode) 
         { 
             GameMode = parMode;
+            CanJump = (GameMode.MoveMode == MoveMode.Flight);
         }
 
         /// <summary>
@@ -69,6 +99,24 @@ namespace Model.Game.GameObjects
         public void Kill()
         {
             IsAlive = false;
+            CanJump = false;
+        }
+
+        /// <summary>
+        /// Установить возможность прыгать
+        /// </summary>
+        /// <param name="parCanJump">Флаг может ли прыгать</param>
+        public void SetJump(bool parCanJump)
+        {
+            CanJump = parCanJump;
+        }
+
+        /// <summary>
+        /// Обнулить скорость движения по оси ординат
+        /// </summary>
+        public void ResetYVelocity()
+        {
+            CurrSpeedY = 0f;
         }
 
         /// <summary>
@@ -85,14 +133,30 @@ namespace Model.Game.GameObjects
             var y = Shape.Position.Y + CurrSpeedY * parTime;
 
             return new Point(x, y);
-        } 
+        }
+
+        /// <summary>
+        /// Перемещение игрока
+        /// </summary>
+        /// <param name="parPoint">Новые координаты</param>
+        /// <returns>Передвинутый игрок</returns>
+        public Player MoveTo(Point parPoint)
+        {
+            var sizes = Shape.FastBounds.ToSizes();
+            var (minX, maxX) = (Shape.MinCoord.X, Shape.MaxCoord.X - sizes.Width);
+            var (minY, maxY) = (Shape.MinCoord.Y, Shape.MaxCoord.Y - sizes.Height);
+            var x = parPoint.X < minX ? minX : parPoint.X > maxX ? maxX : parPoint.X;
+            var y = parPoint.Y < minY ? minY : parPoint.Y > maxY ? maxY : parPoint.Y;
+            var pos = new Point(x, y);
+            return new Player(pos, sizes.Width, GameMode, Shape.MinCoord, Shape.MaxCoord, IsAlive, CanJump, CurrSpeedY);
+        }
 
         /// <summary>
         /// Прыгнуть
         /// </summary>
         public void Jump()
         {
-            CurrSpeedY = GameMode.SpeedJump;
+            if (CanJump) CurrSpeedY = GameMode.SpeedJump;
         }
 
         /// <summary>

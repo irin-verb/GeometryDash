@@ -1,8 +1,8 @@
 {
 "dimensions": [1000, 1000], 
-  "player": { "pos": [0, 0], "width": 30 },
+  "player": { "pos": [0, 800], "width": 30 },
   "platforms": [
-    { "pos": [256, 64], "width": 128, "height": 16 },
+    { "pos": [0, 10], "width": 128, "height": 16 },
     { "pos": [512, 96], "width": 64, "height": 16 }
   ],
   "spikes": [
@@ -13,7 +13,7 @@
     {
       "x": 0,
       "mode": {
-        "default_speed": [ 400, 650 ],
+        "default_speed": [ 1, 5 ],
         "gravity": -1000,
         "movement_mode": "normal",
         "color_scheme": "light"

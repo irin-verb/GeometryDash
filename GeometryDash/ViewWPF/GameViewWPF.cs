@@ -74,7 +74,7 @@ namespace ViewWPF.Game
         }
 
         /// <summary>
-        /// Рисование фона игры
+        /// Рисование основных фоновых элементов игры
         /// </summary>
         private void DrawBase()
         {
@@ -217,6 +217,11 @@ namespace ViewWPF.Game
 
         }
 
+        /// <summary>
+        /// Рисование игрового объекта
+        /// </summary>
+        /// <param name="parObj">Игровой объект</param>
+        /// <param name="parConv">Преобразователь экранных координат</param>
         private void DrawGameObject(GameObject parObj, ScreenConverter parConv)
         {
             if (parObj != GameInstance.Map.Player && !parConv.IsVisible(parObj.Shape.FastBounds)) return;
@@ -227,6 +232,12 @@ namespace ViewWPF.Game
             DrawGeometryObject(shape, color, parConv);
         }
 
+        /// <summary>
+        /// Рисование геометрического объекта
+        /// </summary>
+        /// <param name="parObj">Геометрический объект</param>
+        /// <param name="parColor">Цвет</param>
+        /// <param name="parConv">Преобразователь экранных координат</param>
         private void DrawGeometryObject(GeometryObject parShape, Color parColor, ScreenConverter ParConv)
         {
             var points = parShape.Corners

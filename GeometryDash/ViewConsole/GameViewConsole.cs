@@ -15,14 +15,33 @@ using ViewConsole.Help;
 
 namespace ViewConsole
 {
+    /// <summary>
+    /// Представление игры в консоли
+    /// </summary>
     public class GameViewConsole : GameView
     {
+        /// <summary>
+        /// Ширина окна
+        /// </summary>
         private const int WINDOW_WIDTH = 128;
+        /// <summary>
+        /// Высота окна
+        /// </summary>
         private const int WINDOW_HEIGHT = 36;
 
+        /// <summary>
+        /// Коэффициент масштабирования по ширине
+        /// </summary>
         private double _widthScaleFactor;
+        /// <summary>
+        /// Коэффициент масштабирования по высоте
+        /// </summary>
         private double _heightScaleFactor;
 
+
+        /// <summary>
+        /// Конструктор
+        /// </summary>
         public GameViewConsole()
         {
             Console.SetWindowSize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -32,6 +51,9 @@ namespace ViewConsole
             _heightScaleFactor = GameInstance.Map.CameraHeight / WINDOW_HEIGHT;
         }
 
+        /// <summary>
+        /// Рисование 
+        /// </summary>
         public override void Draw()
         {
             //Console.Clear();
@@ -55,6 +77,9 @@ namespace ViewConsole
             Console.WriteLine($"Лучший: {GameInstance.HighScore}");
         }
 
+        /// <summary>
+        /// Рисование фона игры
+        /// </summary>
         private void DrawBackground()
         {
             Console.BackgroundColor = ConsoleColorMapper.GetClosestConsoleColor(GameInstance.Map.Player.GameMode.ColorScheme.BackgroundColor);
@@ -65,11 +90,11 @@ namespace ViewConsole
             Console.ResetColor();
         }
 
-
         /// <summary>
         /// Рисование игрового объекта
         /// </summary>
         /// <param name="parObj">Игровой объект</param>
+        /// <param name="parConv">Преобразователь экранных координат</param>
         private void DrawGameObject(GameObject parObj, ScreenConverter parConv)
         {
             if (parObj != GameInstance.Map.Player && !parConv.IsVisible(parObj.Shape.FastBounds)) return;
@@ -81,7 +106,12 @@ namespace ViewConsole
             DrawGeometryObject(shape, color, parConv);
         }
 
-
+        /// <summary>
+        /// Рисование геометрического объекта
+        /// </summary>
+        /// <param name="parObj">Геометрический объект</param>
+        /// <param name="parColor">Цвет</param>
+        /// <param name="parConv">Преобразователь экранных координат</param>
         private void DrawGeometryObject(GeometryObject parObj, ConsoleColor parColor, ScreenConverter parConv)
         {
             // переводим вершины в экранные координаты
@@ -107,7 +137,6 @@ namespace ViewConsole
             Console.ResetColor();
         }
 
-
         /// <summary>
         /// Рисование прямоугольника
         /// </summary>
@@ -127,6 +156,13 @@ namespace ViewConsole
             }
         }
 
+        /// <summary>
+        /// Рисование отрезка
+        /// </summary>
+        /// <param name="parX0">Координата X начала отрезка</param>
+        /// <param name="parY0">Координата Y начала отрезка</param>
+        /// <param name="parX1">Координата X конца отрезка</param>
+        /// <param name="parY1">Координата Y конца отрезка</param>
         private void DrawLine(int parX0, int parY0, int parX1, int parY1)
         {
             // алгоритм Брезенхэма

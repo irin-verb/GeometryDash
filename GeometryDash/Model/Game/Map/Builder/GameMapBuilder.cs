@@ -158,8 +158,8 @@ namespace Model.Game.Map.Builder
             var mode = FindStartPortalMode(tempPlayer);
             var player = (Player)_factory.CreatePlayer(_playerPosition, _playerWidth, mode);
             CheckCollisions(player, _physicalBarriersGrid);
-            IEnumerable<GameObject> allBarriers = new GameObject[] { _upperBorder, _lowerBorder, _finish }.Concat(_platforms).Concat(_spikes);
-            return new PhysicsGameMap(_mapWidth, _mapHeight, player, _portals, allBarriers.ToList());
+            IEnumerable<GameObject> allBarriers = new GameObject[] { _upperBorder, _lowerBorder, _finish }.Concat(_platforms);
+            return new PhysicsGameMap(_mapWidth, _mapHeight, player, _portals, _spikes, allBarriers.ToList());
         }
 
         /// <summary>
