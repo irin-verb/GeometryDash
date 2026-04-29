@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GeometryDashConsoleLauncher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a36d300910042ca1c5fd521dd0baf41edf8478d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e9d8c9cc58efc9b85b38ef638e754e2f99972da1")]
 [assembly: System.Reflection.AssemblyProductAttribute("GeometryDashConsoleLauncher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GeometryDashConsoleLauncher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

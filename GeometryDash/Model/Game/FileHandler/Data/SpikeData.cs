@@ -7,14 +7,26 @@ using System.Threading.Tasks;
 
 namespace Model.Game.FileHandler.Data
 {
+    /// <summary>
+    /// DTO шипа
+    /// </summary>
     public class SpikeData
     {
+        /// <summary>
+        /// Координаты
+        /// </summary>
         [JsonPropertyName("pos")]
         public double[]? Pos { get; set; }
 
+        /// <summary>
+        /// ВЫсота
+        /// </summary>
         [JsonPropertyName("height")]
         public double? Height { get; set; }
 
+        /// <summary>
+        /// Направление
+        /// </summary>
         [JsonPropertyName("direction")]
         public string? Direction { get; set; }
     }

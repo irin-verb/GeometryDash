@@ -6,8 +6,17 @@ using System.Threading.Tasks;
 
 namespace Model.Game.GameObjects.Color
 {
+    /// <summary>
+    /// Фабрика цветовых схем по их типу
+    /// </summary>
     public static class ColorSchemeFactory
     {
+        /// <summary>
+        /// Получить цветовую схему
+        /// </summary>
+        /// <param name="parType">Тип цветовой схемы</param>
+        /// <returns>Цветовая схема</returns>
+        /// <exception cref="ArgumentException">Не определенный тип цветовой схемы</exception>
         public static ColorScheme Create(ColorSchemeType parType)
         {
             return parType switch

@@ -4,10 +4,15 @@ using Model.Game.GameObjects;
 
 namespace GeometryDash
 {
+    /// <summary>
+    /// Приложение
+    /// </summary>
     class Program
     {
-
-    static void Main(string[] args)
+        /// <summary>
+        /// Точка входа в приложение
+        /// </summary>
+        static void Main()
         {
             try
             {

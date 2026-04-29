@@ -1,6 +1,5 @@
 ﻿using Model.Game.GameObjects;
 using Model.Game.Geometry.Polygons;
-using Model.Game.Map;
 using Model.Game.Map.Builder;
 using System;
 using System.Collections.Generic;
@@ -11,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Model.Game
 {
-    public class PhysicsMap : Map.Map
+    public class PhysicsGameMap : Map.Map
     {
         private const double TIME_TICK = 0.5;
         private const int CAMERA_WIDTH = 16;
@@ -33,10 +32,10 @@ namespace Model.Game
         public ImmutableList<Portal> Portals { get; }
         public ImmutableList<GameObject> PhysicalBarriers { get; } // border, finish, platforms, spikes
 
-        public MapGrid GlobalGrid { get; } // portals + physicalbarriers
-        public MapGrid BarriersGrid { get; } // physicalbarriers
+        public GameObjGrid GlobalGrid { get; } // portals + physicalbarriers
+        public GameObjGrid BarriersGrid { get; } // physicalbarriers
 
-        public PhysicsMap(double parWidth, double parHeight, Player parPlayer, List<Portal> parPortals, List<GameObject> parPhysicalBarriers) : base(parWidth, parHeight)
+        public PhysicsGameMap(double parWidth, double parHeight, Player parPlayer, List<Portal> parPortals, List<GameObject> parPhysicalBarriers) : base(parWidth, parHeight)
         {
             _initialPlayer = new Player(parPlayer);
             Player = new Player(parPlayer);
@@ -46,10 +45,10 @@ namespace Model.Game
             double gridSize = Math.Max(Player.Shape.FastBounds.ToSizes().Height, Player.Shape.FastBounds.ToSizes().Width);
             var size = (int)Math.Ceiling(gridSize * 2);
 
-            GlobalGrid = new MapGrid(size);
+            GlobalGrid = new GameObjGrid(size);
             GlobalGrid.Add(Portals);
             GlobalGrid.Add(PhysicalBarriers);
-            BarriersGrid = new MapGrid(size);
+            BarriersGrid = new GameObjGrid(size);
             BarriersGrid.Add(PhysicalBarriers);
 
             CameraWidth = (CAMERA_WIDTH + 1) * GlobalGrid.CellSize;;
@@ -99,7 +98,7 @@ namespace Model.Game
             // Win Kill убиваем игрока
         }
 
-        public static (bool, GameObject?) ValidateNoCollisions(GameObject parObj, MapGrid parGrid)
+        public static (bool, GameObject?) ValidateNoCollisions(GameObject parObj, GameObjGrid parGrid)
         {
             var candidates = parGrid.Search(parObj.Shape.FastBounds);
             foreach (var other in candidates)

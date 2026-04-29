@@ -133,13 +133,6 @@
       <FileName>Game\Map\Map.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Model.Game.Map.MapGrid">
-    <Position X="19.5" Y="3.25" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>QIIABAAAAAAAAAAFAAAAAAAAAAAACAAAAAAAAAAgAAA=</HashCode>
-      <FileName>Game\Map\MapGrid.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="Model.Game.Map.MapObjectFactory">
     <Position X="19" Y="0.5" Width="1.75" />
     <TypeIdentifier>
@@ -227,22 +220,29 @@
   <Class Name="Model.Game.FileHandler.MapDataValidator">
     <Position X="17" Y="7.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAgAAAAQACAAAAAAAAAAAAAAAAAAAQCAAAAAAAAAIA=</HashCode>
+      <HashCode>AAAgAAAAQICAAAAAAAAAAAAAAAAAAAACAAAAAAAAAIA=</HashCode>
       <FileName>Game\FileHandler\MapDataValidator.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GeometryDash">
     <Position X="22.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAMMAEAQABAAAAgEAQQgAAAgAADIAAABQCIAgAASAAE=</HashCode>
+      <HashCode>AAMMAAAQABAAAAgEAQQgAAAgAADIAAAAQCIAAAASAAE=</HashCode>
       <FileName>Game\GeometryDash.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.PhysicsMap">
     <Position X="21" Y="7.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AACAACAAAgAABIiAAAAAAAABAEAAAABAAQAAgQAAAEA=</HashCode>
+      <HashCode>AACAACAgAgAABIiAEAAAAAABCgAAAABAAQCAgQAAAEA=</HashCode>
       <FileName>Game\PhysicsMap.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Model.Game.GameObjGrid">
+    <Position X="19.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAIQBAAAAAAAAAAFAAAAAAAAAEAACAAAAAAAAAAgAAA=</HashCode>
+      <FileName>Game\GameObjGrid.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Struct Name="Model.Game.Geometry.Bounds">
@@ -290,7 +290,7 @@
   <Enum Name="Model.Game.GameObjects.Color.ColorSchemeType" Collapsed="true">
     <Position X="7.5" Y="5.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAABAAAAAAAAAAAAgAAAAAAAAAAEABAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAgAAAAAAAABAAAAAAAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Color\ColorShemeType.cs</FileName>
     </TypeIdentifier>
   </Enum>

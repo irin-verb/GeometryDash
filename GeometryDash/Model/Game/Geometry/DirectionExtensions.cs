@@ -6,8 +6,17 @@ using System.Threading.Tasks;
 
 namespace Model.Game.Geometry
 {
+    /// <summary>
+    /// Расширение перечесления направлений
+    /// </summary>
     public static class DirectionExtensions
     {
+        /// <summary>
+        /// Конвертировать строку в направление
+        /// </summary>
+        /// <param name="parStr">Строковое представлние направления</param>
+        /// <returns>Направление</returns>
+        /// <exception cref="ArgumentException">Невалидная строка</exception>
         public static Direction ToDirection(string parStr)
         {
             if (string.IsNullOrWhiteSpace(parStr))

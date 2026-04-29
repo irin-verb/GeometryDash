@@ -9,6 +9,9 @@ using View;
 
 namespace Controller.Game
 {
+    /// <summary>
+    /// Контроллер игры
+    /// </summary>
     public abstract class GameController : Controller
     {
         /// <summary>

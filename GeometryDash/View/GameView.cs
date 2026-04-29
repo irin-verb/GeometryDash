@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace View
 {
+    /// <summary>
+    /// Представление игры
+    /// </summary>
     public abstract class GameView : View
     {
         /// <summary>

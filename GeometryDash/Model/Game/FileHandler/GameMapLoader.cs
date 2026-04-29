@@ -15,12 +15,26 @@ using System.Threading.Tasks;
 
 namespace Model.Game.FileHandler
 {
+    /// <summary>
+    /// Загрузчик игровой карты
+    /// </summary>
     public static class GameMapLoader
     {
+        /// <summary>
+        /// Название файла с игровой картой
+        /// </summary>
         private static string _fileName = "map.json";
+        /// <summary>
+        /// Название папки копируемой в выходной каталог
+        /// </summary>
         private static string _resoursesFolder = "Files";
 
-        public static PhysicsMap Load()
+        /// <summary>
+        /// Загрузить карту
+        /// </summary>
+        /// <returns>Игровая карта</returns>
+        /// <exception cref="MapLoadException">Ошибка загрузки карты</exception>
+        public static PhysicsGameMap Load()
         {
             string baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
             string fullPath = Path.Combine(baseDirectory, _resoursesFolder, _fileName);
@@ -74,6 +88,12 @@ namespace Model.Game.FileHandler
             return builder.Build();   
         }
 
+        /// <summary>
+        /// Конвертировать строку в направление
+        /// </summary>
+        /// <param name="parDirectionName">Строка</param>
+        /// <returns>Направление</returns>
+        /// <exception cref="MapLoadException">Ошибка загрузки карты</exception>
         private static Direction ParseDirection(string parDirectionName)
         {
             try
@@ -87,6 +107,12 @@ namespace Model.Game.FileHandler
             }
         }
 
+        /// <summary>
+        /// Конвертировать строку в режим перемещения
+        /// </summary>
+        /// <param name="parModeName">Строка</param>
+        /// <returns>Режим перемещения</returns>
+        /// <exception cref="MapLoadException">Ошибка загрузки карты</exception>
         private static MoveMode ParseMovementMode(string parModeName)  
         { 
             try
@@ -101,6 +127,12 @@ namespace Model.Game.FileHandler
             
         }
 
+        /// <summary>
+        /// Конвертировать строку в цветовую схему
+        /// </summary>
+        /// <param name="parTypeName">Строка</param>
+        /// <returns>Цветовая схема</returns>
+        /// <exception cref="MapLoadException">Ошибка загрузки карты</exception>
         private static ColorScheme ParseColorScheme(string parTypeName)
         {
             try

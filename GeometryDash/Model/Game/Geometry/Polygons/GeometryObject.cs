@@ -9,15 +9,45 @@ using Model.Game.Map;
 
 namespace Model.Game.Geometry.Polygons
 {
+    /// <summary>
+    /// Геометрический объект
+    /// </summary>
     public abstract class GeometryObject
     {
+        /// <summary>
+        /// Минимальная точка координатной плоскости
+        /// </summary>
         public Point MinCoord { get; }
+
+        /// <summary>
+        /// Максимальная точка координатной плоскости
+        /// </summary>
         public Point MaxCoord { get; }
+
+        /// <summary>
+        /// Координаты
+        /// </summary>
         public Point Position { get; }
+
+        /// <summary>
+        /// Вершины
+        /// </summary>
         public ImmutableArray<Point> Corners { get; }
+
+        /// <summary>
+        /// Прямоугольные границы
+        /// </summary>
         public Bounds FastBounds { get; }
 
-   
+
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="parPosition">Координаты</param>
+        /// <param name="parMinCoord">Минимальная точка координатной плоскости</param>
+        /// <param name="parMaxCoord">Максимальная точка координатной плоскости</param>
+        /// <param name="parCorners">Список вершин</param>
+        /// <exception cref="GeometryException">Ошибка геометрии</exception>
         public GeometryObject(Point parPosition, Point parMinCoord, Point parMaxCoord, IEnumerable<Point> parCorners)
         {
             // коорд плоскость
@@ -46,6 +76,10 @@ namespace Model.Game.Geometry.Polygons
             FastBounds = Bounds.FromPoints(Corners);
         }
 
+        /// <summary>
+        /// Конструктор копирования
+        /// </summary>
+        /// <param name="parObj">Геометрический объект</param>
         public GeometryObject(GeometryObject parObj)
         {
             Position = parObj.Position;
@@ -54,8 +88,25 @@ namespace Model.Game.Geometry.Polygons
             FastBounds = parObj.FastBounds;
             Corners = parObj.Corners.ToImmutableArray();
         }
+
+        /// <summary>
+        /// Копировать объект
+        /// </summary>
+        /// <returns>Скопированный объект</returns>
         public abstract GeometryObject Copy();
+
+        /// <summary>
+        /// Попадает ли точка в геометрический объект
+        /// </summary>
+        /// <param name="parPoint">Точка</param>
+        /// <returns>Попадание точки</returns>
         protected abstract bool IsInside(Point parPoint);
+
+        /// <summary>
+        /// Получить тип пересечения с геометрическим объектом
+        /// </summary>
+        /// <param name="parObj">Геометрический объект</param>
+        /// <returns>Тип пересечения</returns>
         public IntersectionType GetIntersection(GeometryObject parObj)
         {
             // грубая проверка
@@ -78,6 +129,11 @@ namespace Model.Game.Geometry.Polygons
             return res;
         }
 
+        /// <summary>
+        /// Попадают ли все вершины геометрического объекта в данный объект
+        /// </summary>
+        /// <param name="parObj">Геометрический объект</param>
+        /// <returns>Пападание всех вершин</returns>
         private bool AreCornersInside(GeometryObject parObj)
         {
             foreach (Point currP in parObj.Corners)
@@ -86,6 +142,12 @@ namespace Model.Game.Geometry.Polygons
             return true;
         }
 
+        /// <summary>
+        /// Получить тип пересечения с отрезком
+        /// </summary>
+        /// <param name="parStartP">Начало отрезка</param>
+        /// <param name="parEndP">Конец отрезка</param>
+        /// <returns>Тип пересечения</returns>
         private IntersectionType GetIntersection(Point parStartP, Point parEndP)
         {
             IntersectionType res = IntersectionType.None;

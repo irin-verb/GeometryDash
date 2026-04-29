@@ -12,6 +12,9 @@ using System.Threading.Tasks;
 
 namespace Model.Game
 {
+    /// <summary>
+    /// Игра
+    /// </summary>
     public class GeometryDash
     {
         /// <summary>
@@ -24,24 +27,71 @@ namespace Model.Game
         /// </summary>
         private const double FRAME_TIME = 1000.0 / TARGET_FRAME_RATE;
 
-
+        /// <summary>
+        /// Экземпляр игры
+        /// </summary>
         private static GeometryDash _instance;
 
+        /// <summary>
+        /// Игровой поток
+        /// </summary>
         private Thread _gameThread;
+
+        /// <summary>
+        /// Событие для заморозки игры при проигрыше
+        /// </summary>
         private readonly ManualResetEvent _gameEndEvent = new(false);
+
+        /// <summary>
+        /// Запущена ли игра
+        /// </summary>
         private bool _isGameRunning;
         
-        public PhysicsMap Map { get; private set; }
+        /// <summary>
+        /// ИГровая карта
+        /// </summary>
+        public PhysicsGameMap Map { get; private set; }
 
+
+        /// <summary>
+        /// Имя игрока
+        /// </summary>
         public string PlayerName { get; set; }
+
+        /// <summary>
+        /// Набранные очки
+        /// </summary>
         public double Score { get; private set; }
+
+        /// <summary>
+        /// Лучшее количество набранных очков текущего игрока
+        /// </summary>
         public double HighScore { get; private set; }
 
+
+        /// <summary>
+        /// Запуск игры
+        /// </summary>
         public event Action? GameStarted;
+
+        /// <summary>
+        /// Конец игры
+        /// </summary>
         public event Action? GameEnded;
+
+        /// <summary>
+        /// Играть снова
+        /// </summary>
         public event Action? GameReplayed;
+
+        /// <summary>
+        /// Разрешение визуализировать модель
+        /// </summary>
         public event Action? CanDraw;
 
+        /// <summary>
+        /// КОнструктор
+        /// </summary>
         private GeometryDash()
         {
             Map = GameMapLoader.Load();
@@ -49,8 +99,15 @@ namespace Model.Game
             HighScore = 0;
             _isGameRunning = false;
         }
+
+        /// <summary>
+        /// Получение экземпляра игры
+        /// </summary>
         public static GeometryDash Instance => _instance ??= new GeometryDash();
 
+        /// <summary>
+        /// Инициализация игры
+        /// </summary>
         private void InitializeGame()
         {
             _isGameRunning = true;
@@ -59,6 +116,9 @@ namespace Model.Game
             Map.Reset();
         }
 
+        /// <summary>
+        /// Запуск игры
+        /// </summary>
         public void StartGame()
         {
             if (_isGameRunning) 
@@ -74,6 +134,9 @@ namespace Model.Game
             GameStarted?.Invoke();
         }
 
+        /// <summary>
+        /// Основной игровой цикл
+        /// </summary>
         private void GameLoop()
         {
             Stopwatch stopwatch = new Stopwatch();
@@ -103,6 +166,9 @@ namespace Model.Game
             stopwatch.Stop();
         }
 
+        /// <summary>
+        /// Обновление состояния игры
+        /// </summary>
         private void UpdateGame()
         {
             Map.Act();
@@ -114,6 +180,9 @@ namespace Model.Game
                 
         }
 
+        /// <summary>
+        /// Конец игры
+        /// </summary>
         private void EndGame()
         {
             _isGameRunning = false;
@@ -127,6 +196,9 @@ namespace Model.Game
             GameEnded?.Invoke();
         }
 
+        /// <summary>
+        /// Играть снова
+        /// </summary>
         public void PlayGameAgain()
         {
             InitializeGame();
@@ -134,6 +206,9 @@ namespace Model.Game
             GameReplayed?.Invoke();
         }
 
+        /// <summary>
+        /// Остановка игры
+        /// </summary>
         public void StopGame()
         {
             _isGameRunning = false;

@@ -6,9 +6,19 @@ using System.Threading.Tasks;
 
 namespace ViewConsole.Help
 {
+    /// <summary>
+    /// Конвертер hex-цвета в ближайший подходящий консольный цвет
+    /// </summary>
     public static class ConsoleColorMapper
     {
+        /// <summary>
+        /// Кэш цветов
+        /// </summary>
         private static readonly Dictionary<string, ConsoleColor> _cache = new();
+
+        /// <summary>
+        /// Словарь соответствия консольных цветов эталонным цветам rgb
+        /// </summary>
         private static readonly Dictionary<ConsoleColor, (int R, int G, int B)> _consoleColors =
             new()
             {
@@ -30,6 +40,12 @@ namespace ViewConsole.Help
                 [ConsoleColor.White] = (255, 255, 255)
             };
 
+        /// <summary>
+        /// Конвертация hex-цвета в rgb-представление
+        /// </summary>
+        /// <param name="parHex">Hex-представлние цвета</param>
+        /// <returns>Rgb-представление цвета</returns>
+        /// <exception cref="ArgumentException">Невалидное hex-представление</exception>
         private static (int R, int G, int B) ParseHex(string parHex)
         {
             if (parHex.StartsWith("#"))
@@ -42,8 +58,12 @@ namespace ViewConsole.Help
             return (r, g, b);
         }
 
-        
-        //Евклидово расстояние
+        /// <summary>
+        /// Евклидово расстояние между двумя цветами
+        /// </summary>
+        /// <param name="parColorA">Первый rgb-цвет</param>
+        /// <param name="parColorB">Второй rgb-цвет</param>
+        /// <returns>Расстояние</returns>
         private static double Distance((int R, int G, int B) parColorA, (int R, int G, int B) parColorB)
         {
             int dr = parColorA.R - parColorB.R;
@@ -52,6 +72,11 @@ namespace ViewConsole.Help
             return dr * dr + dg * dg + db * db; 
         }
 
+        /// <summary>
+        /// Определить ближайший подходящий консольный цвет
+        /// </summary>
+        /// <param name="parHex">Hex-цвет</param>
+        /// <returns>Консольный цвет</returns>
         public static ConsoleColor GetClosestConsoleColor(string parHex)
         {
             if (_cache.TryGetValue(parHex, out var cached))

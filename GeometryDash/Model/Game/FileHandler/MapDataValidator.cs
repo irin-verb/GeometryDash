@@ -7,11 +7,19 @@ using System.Threading.Tasks;
 
 namespace Model.Game.FileHandler
 {
+    /// <summary>
+    /// Валидатор DTO игровой карты
+    /// </summary>
     public static class MapDataValidator
     {
+        /// <summary>
+        /// Проверить данные карты
+        /// </summary>
+        /// <param name="parData">Данные карты</param>
+        /// <exception cref="MapLoadException">Ошибка загрузки игровой карты</exception>
         public static void Validate(MapData parData)
         {
-            if (!ArrayOfTwo(parData.Dimensions))
+            if (!IsArrayOfTwo(parData.Dimensions))
                 throw new MapLoadException(MapLoadException.Invalid + MapLoadException.Dimensions);
 
             ValidatePlayer(parData.Player);
@@ -20,20 +28,35 @@ namespace Model.Game.FileHandler
             ValidatePortals(parData.Portals);
         }
 
-        private static bool ArrayOfTwo(double[]? parArr) => parArr != null && parArr.Length == 2;
+        /// <summary>
+        /// Непустой двумерный массив
+        /// </summary>
+        /// <param name="parArr">Массив</param>
+        /// <returns>Непустой и двумерный</returns>
+        private static bool IsArrayOfTwo(double[]? parArr) => parArr != null && parArr.Length == 2;
 
+        /// <summary>
+        /// Проверить данные игрока
+        /// </summary>
+        /// <param name="parPLayer">Данные игрока</param>
+        /// <exception cref="MapLoadException">Ошибка загрузки игровой карты</exception>
         private static void ValidatePlayer(PlayerData? parPLayer)
         {
             string message = MapLoadException.Invalid;
 
             if (parPLayer == null)
                 throw new MapLoadException(message + MapLoadException.Player);
-            if (!ArrayOfTwo(parPLayer.Pos))
+            if (!IsArrayOfTwo(parPLayer.Pos))
                 throw new MapLoadException(message + MapLoadException.PlayerPos);
             if (parPLayer.Width == null)
                 throw new MapLoadException(message + MapLoadException.PlayerWidth);
-        }  
+        }
 
+        /// <summary>
+        /// Проверить данные платформ
+        /// </summary>
+        /// <param name="parPlatforms">Список платформ</param>
+        /// <exception cref="MapLoadException">Ошибка загрузки игровой карты</exception>
         private static void ValidatePlatforms(List<PlatformData>? parPlatforms)
         {
             string message = MapLoadException.Invalid;
@@ -41,7 +64,7 @@ namespace Model.Game.FileHandler
             
             foreach (var platf in parPlatforms)
             {
-                if (!ArrayOfTwo(platf.Pos))
+                if (!IsArrayOfTwo(platf.Pos))
                     throw new MapLoadException(message + MapLoadException.PlatformPos);
                 if (platf.Height == null)
                     throw new MapLoadException(message + MapLoadException.PlatformHeight);
@@ -50,6 +73,11 @@ namespace Model.Game.FileHandler
             }
         }
 
+        /// <summary>
+        /// Проверить данные шипов
+        /// </summary>
+        /// <param name="parSpikes">Список шипов</param>
+        /// <exception cref="MapLoadException">Ошибка загрузки игровой карты</exception>
         private static void ValidateSpikes(List<SpikeData>? parSpikes)
         {
             string message = MapLoadException.Invalid;
@@ -57,7 +85,7 @@ namespace Model.Game.FileHandler
 
             foreach (var spike in parSpikes)
             {
-                if (!ArrayOfTwo(spike.Pos))
+                if (!IsArrayOfTwo(spike.Pos))
                     throw new MapLoadException(message + MapLoadException.SpikePos);
                 if (spike.Height == null)
                     throw new MapLoadException(message + MapLoadException.SpikeHeight);
@@ -66,6 +94,11 @@ namespace Model.Game.FileHandler
             }
         }
 
+        /// <summary>
+        /// Проверить данные порталов
+        /// </summary>
+        /// <param name="parPortals">Список порталов</param>
+        /// <exception cref="MapLoadException">Ошибка загрузки игровой карты</exception>
         private static void ValidatePortals(List<PortalData>? parPortals)
         {
             string message = MapLoadException.Invalid;
@@ -79,7 +112,7 @@ namespace Model.Game.FileHandler
                     throw new MapLoadException(message + MapLoadException.PostalMode);
 
                 var mode = portal.Mode;
-                if (!ArrayOfTwo(mode.DefaultSpeed))
+                if (!IsArrayOfTwo(mode.DefaultSpeed))
                     throw new MapLoadException(message + MapLoadException.PostalDefaultSpeed);
                 if (mode.Gravity == null)
                     throw new MapLoadException(message + MapLoadException.PostalGravity);

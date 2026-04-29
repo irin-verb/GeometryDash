@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace Controller
 {
+    /// <summary>
+    /// Базовый контроллер
+    /// </summary>
     public abstract class Controller
     {
         /// <summary>
