@@ -8,48 +8,49 @@ namespace Model.Game.GameObjects.Color
 {
     public static class ColorSchemeFactory
     {
-        public static ColorScheme Create(ColorSchemeType type)
+        public static ColorScheme Create(ColorSchemeType parType)
         {
-            return type switch
+            return parType switch
             {
                 ColorSchemeType.Dark => new ColorScheme(
                     "dark",
-                    "#FFFFFF",
-                    "#777777",
-                    "#777777",
-                    "#00FFFF",
-                    "#000000"
+                    "#FF00FF", //PlayerAndFinishColor
+                    "#FF0000", //SpikeAndBorderColor
+                    "#00FFFF", //PlatformColor
+                    "#FFFFFF", //PortalColor
+                    "#808080" //BackgroundColor
                 ),
 
-                ColorSchemeType.Pastel => new ColorScheme(
-                    "pastel",
-                    "#FFD1DC",
-                    "#C1E1C1",
-                    "#C1E1C1",
-                    "#AEC6CF",
-                    "#FFFACD"
-                ),
-
-                ColorSchemeType.Rainbow => new ColorScheme(
-                    "rainbow",
-                    "#FF0000",
-                    "#00FF00",
-                    "#00FF00",
-                    "#0000FF",
-                    "#FFFF00"
-                ),
-
-                ColorSchemeType.Cianic => new ColorScheme(
-                    "cianic",
-                    "#E0FFFF",
-                    "#5F9EA0",
-                    "#5F9EA0",
-                    "#00CED1",
-                    "#002B36"
+                ColorSchemeType.Light => new ColorScheme(
+                    "light",
+                    "#8B008B",
+                    "#8B0000",
+                    "#008B8B",
+                    "#000000",
+                    "#A9A9A9"
                 ),
 
                 _ => throw new ArgumentException()
             };
         }
+       
     }
 }
+/*
+Black: #000000
+DarkBlue: #00008B
+DarkGreen: #006400
+DarkCyan: #008B8B
+DarkRed: #8B0000
+DarkMagenta: #8B008B
+DarkYellow: #8B8B00
+Gray: #808080
+DarkGray: #A9A9A9
+Blue: #0000FF
+Green: #00FF00
+Cyan: #00FFFF
+Red: #FF0000
+Magenta: #FF00FF
+Yellow: #FFFF00
+White: #FFFFFF
+ */

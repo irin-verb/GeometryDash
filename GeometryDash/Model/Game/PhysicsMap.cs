@@ -15,12 +15,18 @@ namespace Model.Game
     {
         private const double TIME_TICK = 0.5;
         private const int CAMERA_WIDTH = 16;
-        private const int CAMERA_HEIGHT = 6;
+        private const int CAMERA_HIGHT = 6;
+
+
+        public double CameraWidth { get; }
+        public double CameraHeight { get; }
+
 
         private Player _initialPlayer;
 
         private ImmutableList<GameObject>? _cachedCameraObjects;
         private (int X, int Y)? _lastPlayerCell;
+
 
         public Player Player { get; private set; }
 
@@ -45,6 +51,9 @@ namespace Model.Game
             GlobalGrid.Add(PhysicalBarriers);
             BarriersGrid = new MapGrid(size);
             BarriersGrid.Add(PhysicalBarriers);
+
+            CameraWidth = (CAMERA_WIDTH + 1) * GlobalGrid.CellSize;;
+            CameraHeight = (CAMERA_HIGHT * 2 + 1) * GlobalGrid.CellSize ;
         }
 
         public void Reset()
@@ -62,7 +71,7 @@ namespace Model.Game
                 if (_cachedCameraObjects != null)
                     return _cachedCameraObjects;
 
-            var res = GlobalGrid.SearchCells(i, i + CAMERA_WIDTH, j - CAMERA_HEIGHT, j + CAMERA_HEIGHT).ToImmutableList();
+            var res = GlobalGrid.SearchCells(i, i + CAMERA_WIDTH, j - CAMERA_HIGHT, j + CAMERA_HIGHT).ToImmutableList();
             // обновляем кэш
             _lastPlayerCell = (i, j);
             _cachedCameraObjects = res;

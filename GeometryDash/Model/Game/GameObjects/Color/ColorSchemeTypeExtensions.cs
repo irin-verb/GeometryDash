@@ -17,9 +17,7 @@ namespace Model.Game.GameObjects.Color
             return parStr.Trim().ToLower() switch
             {
                 "dark" => ColorSchemeType.Dark,
-                "pastel" => ColorSchemeType.Pastel,
-                "rainbow" => ColorSchemeType.Rainbow,
-                "cianic" => ColorSchemeType.Cianic,
+                "light" => ColorSchemeType.Light,
                 _ => throw new ArgumentException($"Unknown color scheme: {parStr}")
             };
         }

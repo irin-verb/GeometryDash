@@ -11,20 +11,19 @@ namespace Model.Game.Map
 {
     public class MapGrid
     {
-        private readonly int _cellSize;
-
         // ключ: (gx, gy), значение: список объектов в ячейке
         private readonly Dictionary<(int, int), List<GameObject>> _cells
             = new Dictionary<(int, int), List<GameObject>>();
 
+        public int CellSize {  get; }
         public MapGrid(int parCellSize)
         {
-            _cellSize = parCellSize;
+            CellSize = parCellSize;
 
         }
 
         private (int X, int Y) ToGridCoords(double parX, double parY) 
-            => ((int)Math.Floor(parX / _cellSize), (int)Math.Floor(parY / _cellSize));
+            => ((int)Math.Floor(parX / CellSize), (int)Math.Floor(parY / CellSize));
 
         //какие ячейки сетки пересекает заданная область
         private List<(int X, int Y)> GetCoveredCells(Bounds parBounds)
@@ -82,10 +81,18 @@ namespace Model.Game.Map
         {
             var res = new HashSet<GameObject>();
             for (int x = parX0; x <= parX1; x++)
+            {
                 for (int y = parY0; y <= parY1; y++)
+                {
                     if (_cells.TryGetValue((x, y), out var list))
+                    {
                         foreach (var obj in list)
+                        {
                             res.Add(obj);
+                        }
+                    }
+                }
+            }
             return res.ToList();
         }
 

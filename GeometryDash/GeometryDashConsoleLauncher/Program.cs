@@ -9,7 +9,15 @@ namespace GeometryDash
 
     static void Main(string[] args)
         {
-            new MenuControllerConsole().Start();
+            try
+            {
+                new MenuControllerConsole().Start();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.ToString());
+                Console.ReadKey();
+            }
         }
     }
 }

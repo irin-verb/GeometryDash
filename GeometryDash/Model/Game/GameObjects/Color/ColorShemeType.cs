@@ -9,8 +9,6 @@ namespace Model.Game.GameObjects.Color
     public enum ColorSchemeType
     {
         Dark,
-        Pastel,
-        Rainbow,
-        Cianic
+        Light
     }
 }
