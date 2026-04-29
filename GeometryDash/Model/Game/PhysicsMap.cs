@@ -14,8 +14,13 @@ namespace Model.Game
     public class PhysicsMap : Map.Map
     {
         private const double TIME_TICK = 0.5;
+        private const int CAMERA_WIDTH = 16;
+        private const int CAMERA_HEIGHT = 6;
 
         private Player _initialPlayer;
+
+        private ImmutableList<GameObject>? _cachedCameraObjects;
+        private (int X, int Y)? _lastPlayerCell;
 
         public Player Player { get; private set; }
 
@@ -49,8 +54,24 @@ namespace Model.Game
         
         public double GetScore() => Player.Shape.Position.X / Width * 100;
 
+        public ImmutableList<GameObject> GetCameraObjects()
+        {
+            var (i, j) = GlobalGrid.GetCellCoords(Player.Shape.Position);
+            // если игрок в той же ячейке — возвращаем кэш
+            if (_lastPlayerCell.HasValue && _lastPlayerCell.Value == (i, j))
+                if (_cachedCameraObjects != null)
+                    return _cachedCameraObjects;
+
+            var res = GlobalGrid.SearchCells(i, i + CAMERA_WIDTH, j - CAMERA_HEIGHT, j + CAMERA_HEIGHT).ToImmutableList();
+            // обновляем кэш
+            _lastPlayerCell = (i, j);
+            _cachedCameraObjects = res;
+            return res;
+        }
+
         public void Jump()
         {
+            //Player.Kill();
             // ДЛЯ ПРЫЖКА _ ПРОВЕРКА НА STAND ПРИ РЕЖИМЕ ПЕРЕМЕЩЕНИЯ NORMAL
             //Player.Jump();
         }

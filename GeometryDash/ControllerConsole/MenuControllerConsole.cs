@@ -1,5 +1,4 @@
 ﻿using Controller;
-using Controller.Menu;
 using Model.Menu;
 using Model.Menu.PlayerName;
 using System;

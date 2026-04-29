@@ -17,8 +17,8 @@ namespace Model.Menu
         public MainMenu()
         {
             AddItem(new MenuItem((int)MainMenuItem.Play, MainMenuItem.Play.ToDescription()));
-            AddItem(new MenuItem((int)MainMenuItem.Help, MainMenuItem.Help.ToDescription()));
             AddItem(new MenuItem((int)MainMenuItem.Records, MainMenuItem.Records.ToDescription()));
+            AddItem(new MenuItem((int)MainMenuItem.Help, MainMenuItem.Help.ToDescription()));
             AddItem(new MenuItem((int)MainMenuItem.Exit, MainMenuItem.Exit.ToDescription()));
 
             FocusItemByID((int)MainMenuItem.Play);

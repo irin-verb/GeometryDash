@@ -15,6 +15,21 @@ namespace Model.Game
     public class GeometryDash
     {
         /// <summary>
+        /// Соотношение высоты земли и неба
+        /// </summary>
+        public const double GROUND_RATIO = 0.2;
+
+        /// <summary>
+        /// Предпочитаемая ширина окна
+        /// </summary>
+        public const int PREFERRED_WINDOW_WIDTH = 1280;
+
+        /// <summary>
+        /// Предпочитаемая высота окна
+        /// </summary>
+        public const int PREFERRED_WINDOW_HEIGHT = 720;
+
+        /// <summary>
         /// Целевая частота кадров
         /// </summary>
         private const int TARGET_FRAME_RATE = 60;

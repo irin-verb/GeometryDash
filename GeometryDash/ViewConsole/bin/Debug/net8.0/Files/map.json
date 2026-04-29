@@ -1,0 +1,31 @@
+{
+"dimensions": [1000, 1000], 
+  "player": { "pos": [0, 0], "width": 32 },
+  "platforms": [
+    { "pos": [256, 64], "width": 128, "height": 16 },
+    { "pos": [512, 96], "width": 64, "height": 16 }
+  ],
+  "spikes": [
+    { "pos": [329, 32], "height": 32, "direction": "up" },
+    { "pos": [64, 32], "height": 32, "direction": "left" }
+  ],
+  "portals": [
+    {
+      "x": 0,
+      "mode": {
+        "default_speed": [ 400, 650 ],
+        "gravity": -1000,
+        "movement_mode": "normal",
+        "color_scheme": "cianic"
+      }
+    },
+    {
+      "x": 600,
+      "mode": {
+        "default_speed": [ 20, -5 ],
+        "gravity": 300,
+        "movement_mode": "normal",
+        "color_scheme": "cianic"
+      }
+    }
+  ]}

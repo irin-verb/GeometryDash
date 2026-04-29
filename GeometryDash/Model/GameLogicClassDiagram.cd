@@ -80,7 +80,7 @@
   <Class Name="Model.Game.GameObjects.Player">
     <Position X="14.25" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAoAAAAQAAAAAAAAAAAAAAAAAAgAAAkAQAAA=</HashCode>
+      <HashCode>AQAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAgAAAkAQAAA=</HashCode>
       <FileName>Game\GameObjects\Player.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -136,7 +136,7 @@
   <Class Name="Model.Game.Map.MapGrid">
     <Position X="19.5" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AIIABAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAgAAA=</HashCode>
+      <HashCode>QIIABAAAAAAAAAAFAAAAAAAAAAAACAAAAAAAAAAgAAA=</HashCode>
       <FileName>Game\Map\MapGrid.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -150,12 +150,12 @@
   <Class Name="Model.Game.GameObjects.Color.ColorScheme">
     <Position X="6" Y="3.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAQACgCAAAAAAAAACAAQAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQABQACgCAAACAAAAACAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Color\ColorScheme.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Color.ColorSchemeTypeExtensions" Collapsed="true">
-    <Position X="6" Y="6.25" Width="2.25" />
+    <Position X="7.5" Y="4.5" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Color\ColorSchemeTypeExtensions.cs</FileName>
@@ -234,14 +234,14 @@
   <Class Name="Model.Game.GeometryDash">
     <Position X="22.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAMMAAAAABAAAAgEAQQgAAAgAADIAAAAQCIAAAASAAE=</HashCode>
+      <HashCode>AAMMAEAQABAAAAgEAQQgAAAgAADIAAABQCIAgAASAAE=</HashCode>
       <FileName>Game\GeometryDash.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.PhysicsMap">
     <Position X="21" Y="7.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AACAACAAAAAABIAAAAAAAAABAAAAAABAAQAAAQAAAAA=</HashCode>
+      <HashCode>AACAACAAAgAABIiAAAAAAAABAEAAAABAAQAAgQAAAEA=</HashCode>
       <FileName>Game\PhysicsMap.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -288,7 +288,7 @@
     </TypeIdentifier>
   </Enum>
   <Enum Name="Model.Game.GameObjects.Color.ColorSchemeType" Collapsed="true">
-    <Position X="6" Y="5.75" Width="1.5" />
+    <Position X="7.5" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAABAAAAAAAAAAAAgAAAAAAAAAAEABAAAAAAAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Color\ColorShemeType.cs</FileName>

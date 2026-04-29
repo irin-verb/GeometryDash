@@ -15,6 +15,10 @@
         }
       },
       "Controller/1.0.0": {
+        "dependencies": {
+          "Model": "1.0.0",
+          "View": "1.0.0"
+        },
         "runtime": {
           "Controller.dll": {
             "assemblyVersion": "1.0.0",
@@ -55,6 +59,7 @@
       },
       "ViewConsole/1.0.0": {
         "dependencies": {
+          "Model": "1.0.0",
           "View": "1.0.0"
         },
         "runtime": {

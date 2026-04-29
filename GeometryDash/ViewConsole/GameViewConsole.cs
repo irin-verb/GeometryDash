@@ -1,4 +1,5 @@
-﻿using Model.Game.GameObjects;
+﻿using Model.Game;
+using Model.Game.GameObjects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,6 @@ namespace ViewConsole
 {
     public class GameViewConsole : GameView
     {
-        
+       
     }
 }

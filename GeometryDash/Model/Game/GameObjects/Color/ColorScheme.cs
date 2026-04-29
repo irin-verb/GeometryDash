@@ -36,7 +36,20 @@ namespace Model.Game.GameObjects.Color
             BackgroundColor = parShc.BackgroundColor;
         }
 
-        public ColorScheme Copy() => new ColorScheme(this);
+        public string GetColor(GameObject parObj) =>
+            parObj switch
+            {
+                Player => PlayerAndFinishColor,
+                Finish => PlayerAndFinishColor,
+                Spike => SpikeAndBorderColor,
+                Border => SpikeAndBorderColor,
+                Platform => PlatformColor,
+                Portal => PortalColor,
+                _ => "#FFFFFF"
+            };
+
+
+    public ColorScheme Copy() => new ColorScheme(this);
 
     }
 

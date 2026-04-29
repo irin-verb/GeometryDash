@@ -55,31 +55,28 @@ namespace Model.Game.Map.Builder
             _portalBarriersGrid.Add(_finish);
         }
 
-        public GameMapBuilder AddPlatform(Point parPosition, double parWidth, double parHeight)
+        public void AddPlatform(Point parPosition, double parWidth, double parHeight)
         {
             var platform = _factory.CreatePlatform(parPosition, parWidth, parHeight);
             CheckCollisions(platform, _physicalBarriersGrid);
             _platforms.Add(platform);
             _physicalBarriersGrid.Add(platform);
-            return this;
         }
 
-        public GameMapBuilder AddSpike(Point parPosition, double parHight, Direction parDirection)
+        public void AddSpike(Point parPosition, double parHight, Direction parDirection)
         { 
             var spike = _factory.CreateSpike(parPosition, parHight, parDirection);
             CheckCollisions(spike, _physicalBarriersGrid);
             _spikes.Add(spike);
             _physicalBarriersGrid.Add(spike);
-            return this;
         }
 
-        public GameMapBuilder AddPortal(Point parPosition, GameMode parMode)
+        public void AddPortal(Point parPosition, GameMode parMode)
         {
             var portal = _factory.CreatePortal(parPosition, parMode);
             CheckCollisions(portal, _portalBarriersGrid);
             _portals.Add((Portal)portal);
             _portalBarriersGrid.Add(portal);
-            return this;
         }
 
         public PhysicsMap Build()

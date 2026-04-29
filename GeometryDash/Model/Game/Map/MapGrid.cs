@@ -3,7 +3,6 @@ using Model.Game.Geometry;
 using Model.Game.Geometry.Polygons;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -76,6 +75,19 @@ namespace Model.Game.Map
             return result.ToList();
         }
 
+        public (int X, int Y) GetCellCoords(Point parPoint) => ToGridCoords(parPoint.X, parPoint.Y);
+
+        // какие объекты находятся в заданном квадрате ячеек
+        public List<GameObject> SearchCells(int parX0, int parX1, int parY0, int parY1)
+        {
+            var res = new HashSet<GameObject>();
+            for (int x = parX0; x <= parX1; x++)
+                for (int y = parY0; y <= parY1; y++)
+                    if (_cells.TryGetValue((x, y), out var list))
+                        foreach (var obj in list)
+                            res.Add(obj);
+            return res.ToList();
+        }
 
     }
 }
