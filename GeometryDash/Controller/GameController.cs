@@ -126,7 +126,7 @@ namespace Controller.Game
         /// </summary>
         protected void DoPlayerJump()
         {
-            _gameInstance.Map.Jump();
+            _gameInstance.Map.Player.Jump();
         }
 
     }

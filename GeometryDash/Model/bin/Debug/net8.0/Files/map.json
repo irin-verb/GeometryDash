@@ -14,7 +14,7 @@
       "x": 0,
       "mode": {
         "default_speed": [ 1, 5 ],
-        "gravity": -1000,
+        "gravity": -500,
         "movement_mode": "normal",
         "color_scheme": "light"
       }

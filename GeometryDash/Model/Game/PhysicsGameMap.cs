@@ -12,32 +12,89 @@ using System.Threading.Tasks;
 
 namespace Model.Game
 {
+    /// <summary>
+    /// Игровая карта симулирующая физику
+    /// </summary>
     public class PhysicsGameMap : Map.Map
     {
-        private const double EPS = 1e-3;
-        private const double TIME_TICK = 0.05;
+        /// <summary>
+        /// Игровой тик
+        /// </summary>
+        private const double TIME_TICK = 0.01;
+
+        /// <summary>
+        /// Ширина игровой камеры в ячейках вправо от игрока
+        /// </summary>
         private const int CAMERA_WIDTH = 16;
+        /// <summary>
+        /// Высота игровой камеры в ячейках вниз и вверх от игрока
+        /// </summary>
         private const int CAMERA_HIGHT = 6;
 
+        /// <summary>
+        /// Ширина игровой камеры в координатах
+        /// </summary>
         public double CameraWidth { get; }
+        /// <summary>
+        /// Высота игровой камеры в координатах
+        /// </summary>
         public double CameraHeight { get; }
 
-
+        /// <summary>
+        /// Начальное состояние игрока
+        /// </summary>
         private Player _initialPlayer;
 
+        /// <summary>
+        /// Кэш объектов видимых камерой
+        /// </summary>
         private ImmutableList<GameObject>? _cachedCameraObjects;
+        /// <summary>
+        /// Последнее положение игрока по игровой таблице
+        /// </summary>
         private (int X, int Y)? _lastPlayerCell;
 
 
+        /// <summary>
+        /// Игрок
+        /// </summary>
         public Player Player { get; private set; }
 
+        /// <summary>
+        /// Список порталов
+        /// </summary>
         public ImmutableList<Portal> Portals { get; }
+
+        /// <summary>
+        /// Список шипов
+        /// </summary>
         public ImmutableList<GameObject> Spikes { get; }
-        public ImmutableList<GameObject> PhysicalBarriers { get; } // border, finish, platforms
 
-        public GameObjGrid GlobalGrid { get; } // portals + spikes + physicalbarriers
-        public GameObjGrid BarriersGrid { get; } // physicalbarriers
+        /// <summary>
+        /// Список физических препятствий - границы, платформы, финиш
+        /// </summary>
+        public ImmutableList<GameObject> PhysicalBarriers { get; }
 
+        /// <summary>
+        /// Игровая таблица со всеми объектами - границы, платформы, финиш, порталы, шипы
+        /// </summary>
+        public GameObjGrid GlobalGrid { get; } 
+
+        /// <summary>
+        /// Таблица физических препятствий
+        /// </summary>
+        public GameObjGrid BarriersGrid { get; } 
+
+
+        /// <summary>
+        /// Конструктор
+        /// </summary>
+        /// <param name="parWidth">Ширина карты</param>
+        /// <param name="parHeight">Высота карты</param>
+        /// <param name="parPlayer">Игрок</param>
+        /// <param name="parPortals">Список порталов</param>
+        /// <param name="parSpikes">Список шипов</param>
+        /// <param name="parPhysicalBarriers">Список границ, платформ, финиша</param>
         public PhysicsGameMap(double parWidth, double parHeight, Player parPlayer, List<Portal> parPortals, List<GameObject> parSpikes, List<GameObject> parPhysicalBarriers) : base(parWidth, parHeight)
         {
             _initialPlayer = new Player(parPlayer);
@@ -60,13 +117,25 @@ namespace Model.Game
             CameraHeight = (CAMERA_HIGHT * 2 + 1) * GlobalGrid.CellSize ;
         }
 
+        /// <summary>
+        /// Обнулить состояние игрока на карте
+        /// </summary>
         public void Reset()
         {
             Player = new Player(_initialPlayer);
         }
         
+        /// <summary>
+        /// Текущий рекорд игрока
+        /// </summary>
+        /// <returns></returns>
         public double GetScore() => Player.Shape.Position.X / Width * 100;
 
+
+        /// <summary>
+        /// Получить список объектов, охватываемых камерой
+        /// </summary>
+        /// <returns>Список игровых объектов</returns>
         public ImmutableList<GameObject> GetCameraObjects()
         {
             var (i, j) = GlobalGrid.GetCellCoords(Player.Shape.Position);
@@ -82,11 +151,9 @@ namespace Model.Game
             return res;
         }
 
-        public void Jump()
-        {
-            Player.Jump();
-        }
-
+        /// <summary>
+        /// Симуляция изменений на карте за тик времени
+        /// </summary>
         public void Act()
         {
             if (!Player.IsAlive) return;
@@ -124,6 +191,12 @@ namespace Model.Game
             if (playerStanded) Player.ResetYVelocity();
         }
 
+        /// <summary>
+        /// Определить допустимые (без коллизий с физическими преградами) 
+        /// координаты игрока при его движении по направлению к точке
+        /// </summary>
+        /// <param name="targetPos">Точка в которую движется игрок</param>
+        /// <returns>Допустимая точка</returns>
         private Point CalculatePlayerMove(Point targetPos)
         {
             var oldPos = Player.Shape.Position;
@@ -174,6 +247,12 @@ namespace Model.Game
             return posAfterY;
         }
 
+        /// <summary>
+        /// Проверка коллизий игрового объекта с объектами в таблице
+        /// </summary>
+        /// <param name="parObj">Игровой объект</param>
+        /// <param name="parGrid">Таблица игровых объектов</param>
+        /// <returns>Флаг, нет ли коллизий + список объектов, с которыми происходит коллизия</returns>
         public static (bool, List<GameObject>) ValidateNoCollisions(GameObject parObj, GameObjGrid parGrid)
         {
             var list = new List<GameObject>();
