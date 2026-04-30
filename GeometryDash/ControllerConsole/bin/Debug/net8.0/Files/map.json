@@ -1,0 +1,128 @@
+{
+"dimensions": [1000, 300], 
+  "player": { "pos": [0, 220], "width": 10 },
+  "platforms": [
+    {
+      "pos": [ 0, 200 ],
+      "width": 90,
+      "height": 10
+    },
+    {
+      "pos": [ 110, 200 ],
+      "width": 30,
+      "height": 10
+    },
+    {
+      "pos": [ 170, 200 ],
+      "width": 60,
+      "height": 10
+    },
+    {
+      "pos": [ 230, 190 ],
+      "width": 230,
+      "height": 10
+    },
+    {
+      "pos": [ 430, 260 ],
+      "width": 340,
+      "height": 10
+    },
+    {
+      "pos": [ 430, 110 ],
+      "width": 290,
+      "height": 10
+    },
+    {
+      "pos": [ 760, 240 ],
+      "width": 240,
+      "height": 10
+    },
+    {
+      "pos": [ 820, 170 ],
+      "width": 180,
+      "height": 10
+    }
+  ],
+  "spikes": [
+    {
+      "pos": [ 215, 211 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 280, 201 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 358, 201 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 445, 201 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 600, 121 ],
+      "height": 40,
+      "direction": "up"
+    },
+    {
+      "pos": [ 680, 259 ],
+      "height": 40,
+      "direction": "down"
+    },
+    {
+      "pos": [ 820, 181 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 950, 181 ],
+      "height": 15,
+      "direction": "up"
+    },
+    {
+      "pos": [ 870, 239 ],
+      "height": 15,
+      "direction": "down"
+    },
+    {
+      "pos": [ 920, 239 ],
+      "height": 15,
+      "direction": "down"
+    }
+  ],
+  "portals": [
+    {
+      "x": 0,
+      "mode": {
+        "default_speed": [ 2, 400 ],
+        "gravity": -2000,
+        "movement_mode": "normal",
+        "color_scheme": "light"
+      }
+    },
+    {
+      "x": 460,
+      "mode": {
+        "default_speed": [ 2.5, 200 ],
+        "gravity": -1000,
+        "movement_mode": "flight",
+        "color_scheme": "dark"
+      }
+    },
+    {
+      "x": 760,
+      "mode": {
+        "default_speed": [ 2, 400 ],
+        "gravity": 2000,
+        "movement_mode": "normal",
+        "color_scheme": "light"
+      }
+    }
+  ]
+
+}
