@@ -57,7 +57,7 @@ namespace Model.Game.GameObjects.Other
 
             SpeedX = parSpeedX > 0 ? parSpeedX : -parSpeedX;
             Gravity = parGravity;
-            SpeedJump = -Gravity;
+            SpeedJump = parGravity < 0 ? Math.Abs(parSpeedJump) : -Math.Abs(parSpeedJump);
         }
 
         /// <summary>

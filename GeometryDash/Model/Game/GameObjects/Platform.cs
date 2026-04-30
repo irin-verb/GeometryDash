@@ -38,14 +38,7 @@ namespace Model.Game.GameObjects
         /// <param name="parPlayer">Игрок</param>
         /// <returns>Результат пересечения</returns>
         public override PlayerIntersectionResult OnPlayerIntersection(Player parPlayer)
-        {
-            var res = PlayerIntersectionResult.Kill;
-            if ((!Collides(parPlayer)) && OnPlatformTop(parPlayer))  
-            {
-                res = PlayerIntersectionResult.Stand;
-            }
-            return res;
-        }
+            => OnPlatformTop(parPlayer) ? PlayerIntersectionResult.Stand : PlayerIntersectionResult.Kill;
 
         /// <summary>
         /// Стоит ли игрок на верхней грани платформы
@@ -55,14 +48,26 @@ namespace Model.Game.GameObjects
         private bool OnPlatformTop(Player parPlayer)
         {
             if (parPlayer.GameMode.MoveMode != MoveMode.Normal) return false;
-            var gravityReverced = parPlayer.GameMode.Gravity < 0;
 
-            var quadr = (Quadrangle)Shape;
-            var (aQ, bQ) = gravityReverced ? quadr.GetBottomSide() : quadr.GetTopSide();
-            var (minQ, maxQ) = (quadr.MinCoord, quadr.MaxCoord);
+            var playerBounds = parPlayer.Shape.FastBounds;
+            var platformBounds = Shape.FastBounds;
+            var usualGravity = parPlayer.GameMode.Gravity < 0;
 
-            var line = new Line(aQ, bQ, minQ, maxQ);
-            return parPlayer.GetIntersection(line) == IntersectionType.Touch;
+            // 1. Проверка по горизонтали (игрок должен быть над платформой)
+            bool horizontallyAligned =
+                playerBounds.Right > platformBounds.Left &&
+                playerBounds.Left < platformBounds.Right;
+
+            // 2. Проверка по вертикали (близость к грани)
+            bool nearTop = usualGravity ? 
+                Math.Abs(playerBounds.Bottom - platformBounds.Top) < 1e-2 :
+                Math.Abs(playerBounds.Top - platformBounds.Bottom) < 1e-2;
+
+            // 3. Проверка направления движения
+            // Игрок должен двигаться В СТОРОНУ платформы (падать на неё)
+            bool falling = (usualGravity) ? parPlayer.CurrSpeedY <= 0 : parPlayer.CurrSpeedY >= 0;
+
+            return horizontallyAligned && nearTop && falling;
         }
     }
 }

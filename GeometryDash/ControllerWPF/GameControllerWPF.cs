@@ -53,7 +53,7 @@ namespace ControllerWPF.Game
         /// <param name="parKeyEventArgs">Аргументы события</param>
         private void OnPlayerJump(object parSender, KeyEventArgs parKeyEventArgs)
         {
-            if (parKeyEventArgs.Key == Key.Up)
+            if (parKeyEventArgs.Key == Key.Space)
             {
                 DoPlayerJump();
             }

@@ -39,6 +39,7 @@ namespace ViewConsole
         private double _heightScaleFactor;
 
 
+
         /// <summary>
         /// Конструктор
         /// </summary>
@@ -128,11 +129,11 @@ namespace ViewConsole
                 return;
             }
 
-            var absPos = new Point(parObj.FastBounds.Left, parObj.FastBounds.Bottom);
-            var pos = parConv.ToScreenPoint(absPos);
+            var min = parConv.ToScreenPoint(new Point(parObj.FastBounds.Left, parObj.FastBounds.Top));
+            var max = parConv.ToScreenPoint(new Point(parObj.FastBounds.Right, parObj.FastBounds.Top));
             var absSizes = parObj.FastBounds.ToSizes();
             var sizes = parConv.ToScreenSize(absSizes.Width, absSizes.Height);
-            DrawRectangle(pos.X, pos.Y, sizes.W, sizes.H);
+            DrawRectangle(min.X, min.Y, sizes.W, sizes.H);
 
             Console.ResetColor();
         }
@@ -148,11 +149,18 @@ namespace ViewConsole
         {
             for (int i = 0; i < parHeight; i++)
             {
-                if (parY + i >= 0 && parY + i < WINDOW_HEIGHT)
-                {
-                    Console.SetCursorPosition(parX, parY + i);
-                    Console.Write(new string('#', Math.Min(parWidth, WINDOW_WIDTH - parX)));
-                }
+                int y = parY + i;
+
+                if (y < 0 || y >= WINDOW_HEIGHT) continue;
+
+                int startX = Math.Max(0, parX);
+                int endX = Math.Min(WINDOW_WIDTH, parX + parWidth);
+
+                int width = endX - startX;
+                if (width <= 0) continue;
+
+                Console.SetCursorPosition(startX, y);
+                Console.Write(new string('#', width));
             }
         }
 

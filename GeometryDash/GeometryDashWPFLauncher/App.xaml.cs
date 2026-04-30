@@ -23,8 +23,7 @@ namespace GeometryDashWPFLauncher
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.ToString());
-                Console.ReadKey();
+                MessageBox.Show(ex.ToString());
             }
         }
     }

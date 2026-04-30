@@ -142,5 +142,11 @@ namespace Model.Game
             return res.ToList();
         }
 
+        /// <summary>
+        /// Все игровые объекты таблицы
+        /// </summary>
+        /// <returns>Объекты</returns>
+        public IEnumerable<GameObject> GetAllObjects() => _cells.Values.SelectMany(list => list).Distinct();
+
     }
 }

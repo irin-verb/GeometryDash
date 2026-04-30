@@ -20,16 +20,16 @@ namespace Model.Game
         /// <summary>
         /// Игровой тик
         /// </summary>
-        private const double TIME_TICK = 0.01;
+        private const double TIME_TICK = 0.02;
 
         /// <summary>
         /// Ширина игровой камеры в ячейках вправо от игрока
         /// </summary>
-        private const int CAMERA_WIDTH = 16;
+        private const int CAMERA_WIDTH = 9;
         /// <summary>
         /// Высота игровой камеры в ячейках вниз и вверх от игрока
         /// </summary>
-        private const int CAMERA_HIGHT = 6;
+        private const int CAMERA_HIGHT = 2;
 
         /// <summary>
         /// Ширина игровой камеры в координатах
