@@ -3,20 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\geometrydashwpflauncher\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|solutionrelative:geometrydashwpflauncher\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\files\\map.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\files\\map.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\geometrydashwpflauncher\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|solutionrelative:geometrydashwpflauncher\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6F28FA06-DD6F-4D34-8A48-5BB83A47AAE3}|Tests\\Tests.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\tests\\gametest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F28FA06-DD6F-4D34-8A48-5BB83A47AAE3}|Tests\\Tests.csproj|solutionrelative:tests\\gametest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\physicsgamemap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\physicsgamemap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\geometrydash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\geometrydash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\physicsgamemap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\game\\physicsgamemap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\metalogicclassdiagram.cd||{59B0B277-7DDF-4E36-A3ED-02DAC5B9E2FA}|",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\metalogicclassdiagram.cd||{59B0B277-7DDF-4E36-A3ED-02DAC5B9E2FA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\gamelogicclassdiagram.cd||{59B0B277-7DDF-4E36-A3ED-02DAC5B9E2FA}|",
+      "RelativeMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|solutionrelative:model\\gamelogicclassdiagram.cd||{59B0B277-7DDF-4E36-A3ED-02DAC5B9E2FA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\geometrydashwpflauncher\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|solutionrelative:geometrydashwpflauncher\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\geometrydashwpflauncher\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0E6E4D3D-5E51-4A90-B9FA-26A68A08FF66}|GeometryDashWPFLauncher\\GeometryDashWPFLauncher.csproj|solutionrelative:geometrydashwpflauncher\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{167FF2D7-5521-48C1-951D-1CBB82A63DD0}|Model\\Model.csproj|c:\\users\\irver\\desktop\\gd\\geometrydash\\geometrydash\\model\\game\\gameobjgrid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,19 +55,82 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "map.json",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Files\\map.json",
+              "RelativeDocumentMoniker": "Model\\Files\\map.json",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Files\\map.json",
+              "RelativeToolTip": "Model\\Files\\map.json",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAQwHsAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-30T06:07:32.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GameTest.cs",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Tests\\GameTest.cs",
+              "RelativeDocumentMoniker": "Tests\\GameTest.cs",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Tests\\GameTest.cs",
+              "RelativeToolTip": "Tests\\GameTest.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAAAB8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T06:02:36.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PhysicsGameMap.cs",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\PhysicsGameMap.cs",
+              "RelativeDocumentMoniker": "Model\\Game\\PhysicsGameMap.cs",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\PhysicsGameMap.cs",
+              "RelativeToolTip": "Model\\Game\\PhysicsGameMap.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwDwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-30T05:36:34.349Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MetaLogicClassDiagram.cd",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\MetaLogicClassDiagram.cd",
+              "RelativeDocumentMoniker": "Model\\MetaLogicClassDiagram.cd",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\MetaLogicClassDiagram.cd",
+              "RelativeToolTip": "Model\\MetaLogicClassDiagram.cd",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000463|",
+              "WhenOpened": "2026-04-30T05:14:18.088Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GameLogicClassDiagram.cd",
+              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\GameLogicClassDiagram.cd",
+              "RelativeDocumentMoniker": "Model\\GameLogicClassDiagram.cd",
+              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\GameLogicClassDiagram.cd",
+              "RelativeToolTip": "Model\\GameLogicClassDiagram.cd",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000463|",
+              "WhenOpened": "2026-04-30T05:04:29.75Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\GeometryDashWPFLauncher\\App.xaml.cs",
               "RelativeDocumentMoniker": "GeometryDashWPFLauncher\\App.xaml.cs",
               "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\GeometryDashWPFLauncher\\App.xaml.cs",
               "RelativeToolTip": "GeometryDashWPFLauncher\\App.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-30T04:29:20.262Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "AssemblyInfo.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\GeometryDashWPFLauncher\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "GeometryDashWPFLauncher\\AssemblyInfo.cs",
@@ -59,25 +138,24 @@
               "RelativeToolTip": "GeometryDashWPFLauncher\\AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T04:29:17.908Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-30T04:29:17.908Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "GeometryDash.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\GeometryDash.cs",
               "RelativeDocumentMoniker": "Model\\Game\\GeometryDash.cs",
               "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\GeometryDash.cs",
               "RelativeToolTip": "Model\\Game\\GeometryDash.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAANAAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAiwMwAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-30T04:08:21.995Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "GameMapBuilder.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\Map\\Builder\\GameMapBuilder.cs",
               "RelativeDocumentMoniker": "Model\\Game\\Map\\Builder\\GameMapBuilder.cs",
@@ -85,11 +163,12 @@
               "RelativeToolTip": "Model\\Game\\Map\\Builder\\GameMapBuilder.cs",
               "ViewState": "AgIAAK8AAAAAAAAAAAAAAMEAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T03:53:01.353Z"
+              "WhenOpened": "2026-04-30T03:53:01.353Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "GameObjGrid.cs",
               "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\GameObjGrid.cs",
               "RelativeDocumentMoniker": "Model\\Game\\GameObjGrid.cs",
@@ -97,19 +176,8 @@
               "RelativeToolTip": "Model\\Game\\GameObjGrid.cs",
               "ViewState": "AgIAAIUAAAAAAAAAAAAIwJQAAABgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T03:43:30.542Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "PhysicsGameMap.cs",
-              "DocumentMoniker": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\PhysicsGameMap.cs",
-              "RelativeDocumentMoniker": "Model\\Game\\PhysicsGameMap.cs",
-              "ToolTip": "C:\\Users\\irver\\Desktop\\GD\\GeometryDash\\GeometryDash\\Model\\Game\\PhysicsGameMap.cs",
-              "RelativeToolTip": "Model\\Game\\PhysicsGameMap.cs",
-              "ViewState": "AgIAAOAAAAAAAAAAAAAAwAsBAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-30T03:43:14.21Z"
+              "WhenOpened": "2026-04-30T03:43:30.542Z",
+              "EditorCaption": ""
             }
           ]
         }

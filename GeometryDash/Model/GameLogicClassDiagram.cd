@@ -1,42 +1,42 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="Model.Game.Geometry.Polygons.GeometryObject">
-    <Position X="2.25" Y="0.5" Width="1.75" />
+    <Position X="6.5" Y="12.25" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAABAAAAAkEAAAAEBAAgAAAAAAAAAAIIAAAAA=</HashCode>
       <FileName>Game\Geometry\Polygons\GeometryObject.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.Geometry.Polygons.Line">
-    <Position X="0.75" Y="4" Width="1.5" />
+    <Position X="5" Y="16" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAQAAAAAAAAAAAAAEAAAgAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\Geometry\Polygons\Line.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.Geometry.Polygons.Quadrangle">
-    <Position X="2.5" Y="4" Width="1.5" />
+    <Position X="6.75" Y="16" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAQAAABAAgAAAAAAAAAEAAAgAAAAAAAIAAAAAAAAA=</HashCode>
       <FileName>Game\Geometry\Polygons\Quadrangle.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.Geometry.Polygons.Triangle">
-    <Position X="4.25" Y="4" Width="1.5" />
+    <Position X="8.5" Y="16" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAgAAAAACAAAEAAAgAAAAAAAAAAAAAAACA=</HashCode>
       <FileName>Game\Geometry\Polygons\Triangle.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.Geometry.DirectionExtensions" Collapsed="true">
-    <Position X="4.25" Y="7" Width="1.75" />
+    <Position X="4.25" Y="5.5" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\Geometry\DirectionExtensions.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.Geometry.GeometryException" Collapsed="true">
-    <Position X="4" Y="2.75" Width="1.75" />
+    <Position X="4.25" Y="4.75" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAACAAAAAAAAAECAAAAAAAAAAAgAgAEAAAAAAAAAA=</HashCode>
       <FileName>Game\Geometry\GeometryException.cs</FileName>
@@ -50,63 +50,63 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.GameObject">
-    <Position X="10.25" Y="2.5" Width="1.75" />
+    <Position X="8.5" Y="12.25" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAEAAIAAAAAAAAEAAAAAABAAAAAAAAAAAAAAAAQAIA=</HashCode>
       <FileName>Game\GameObjects\GameObject.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Finish" Collapsed="true">
-    <Position X="12.5" Y="1.25" Width="1.5" />
+    <Position X="10.75" Y="13" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA=</HashCode>
       <FileName>Game\GameObjects\Finish.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Border" Collapsed="true">
-    <Position X="12.5" Y="0.5" Width="1.5" />
+    <Position X="10.75" Y="12.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA=</HashCode>
       <FileName>Game\GameObjects\Border.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Platform">
-    <Position X="12.5" Y="3.75" Width="1.5" />
+    <Position X="10.75" Y="15.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAQAAA=</HashCode>
       <FileName>Game\GameObjects\Platform.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Player">
-    <Position X="14.25" Y="3.25" Width="1.5" />
+    <Position X="10.75" Y="17" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AQAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAgAAAkAQAAA=</HashCode>
+      <HashCode>AQAAAAAEAsAAAAAAAAAiAAAAAAAIAAAAAgAAAkAQAAA=</HashCode>
       <FileName>Game\GameObjects\Player.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Portal" Collapsed="true">
-    <Position X="12.5" Y="2.75" Width="1.5" />
+    <Position X="10.75" Y="14.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAQAAA=</HashCode>
       <FileName>Game\GameObjects\Portal.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Spike" Collapsed="true">
-    <Position X="12.5" Y="2" Width="1.5" />
+    <Position X="10.75" Y="13.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA=</HashCode>
       <FileName>Game\GameObjects\Spike.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Other.GameMode">
-    <Position X="14.25" Y="0.5" Width="1.5" />
+    <Position X="12.5" Y="15.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAQAIAAgAAEAAAAABAgAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Other\GameMode.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjects.Other.MoveModeExtencions" Collapsed="true">
-    <Position X="16" Y="1" Width="1.75" />
+    <Position X="15.25" Y="10.25" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\GameObjects\Other\MoveModeExtencions.cs</FileName>
@@ -169,14 +169,14 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.FileHandler.MapLoadException" Collapsed="true">
-    <Position X="14" Y="9.5" Width="2" />
+    <Position X="13.5" Y="8.5" Width="2" />
     <TypeIdentifier>
       <HashCode>gAAAAAIAEQSACEAEAABBAgIBAQAIgAACEAIAAQCAAwA=</HashCode>
       <FileName>Game\FileHandler\MapLoadException.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.FileHandler.Data.MapData" Collapsed="true">
-    <Position X="14" Y="7.75" Width="1.5" />
+    <Position X="13.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAgAAAAAIAAAAAAAAIAAAAAAAAACAAAAQAAAAA=</HashCode>
       <FileName>Game\FileHandler\Data\MapData.cs</FileName>
@@ -190,7 +190,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.FileHandler.Data.PlatformData" Collapsed="true">
-    <Position X="14" Y="8.25" Width="1.5" />
+    <Position X="13.5" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAABAAAAAAAAAAAAEAAAACAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\FileHandler\Data\PlatformData.cs</FileName>
@@ -211,7 +211,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.FileHandler.Data.SpikeData" Collapsed="true">
-    <Position X="14" Y="8.75" Width="1.5" />
+    <Position X="13.5" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAABAAAAAAAACAAAAAAAACAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Game\FileHandler\Data\SpikeData.cs</FileName>
@@ -234,14 +234,14 @@
   <Class Name="Model.Game.PhysicsGameMap">
     <Position X="21" Y="7.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AACAACAgAgAABIiAEAAAAAABCgAAAABAAQCAgQAAAEA=</HashCode>
+      <HashCode>AACAACAgAAAABIiAEAAAAAABCgAAEABAAQCAgQAAAEA=</HashCode>
       <FileName>Game\PhysicsGameMap.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Model.Game.GameObjGrid">
     <Position X="19.5" Y="3.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAIQBAAAAAAAAAAFAAAAAAAAAEAACAAAAAAAAAAgAAA=</HashCode>
+      <HashCode>IAIQBAAAAAAAAAAFAAAAAAAAAEAACAAAAAAAAAAgAAA=</HashCode>
       <FileName>Game\GameObjGrid.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -253,42 +253,42 @@
     </TypeIdentifier>
   </Class>
   <Struct Name="Model.Game.Geometry.Bounds">
-    <Position X="0.5" Y="0.5" Width="1.5" />
+    <Position X="3.25" Y="12.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAIBAAAAEAAAQAAAAAAAIAAAAKACAAAAAAIA=</HashCode>
       <FileName>Game\Geometry\Bounds.cs</FileName>
     </TypeIdentifier>
   </Struct>
-  <Struct Name="Model.Game.Geometry.Point" Collapsed="true">
-    <Position X="4.25" Y="0.5" Width="1.5" />
+  <Struct Name="Model.Game.Geometry.Point">
+    <Position X="4.75" Y="12.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAAYAA=</HashCode>
       <FileName>Game\Geometry\Point.cs</FileName>
     </TypeIdentifier>
   </Struct>
   <Enum Name="Model.Game.Geometry.Polygons.IntersectionType">
-    <Position X="4.25" Y="1.25" Width="1.5" />
+    <Position X="3.25" Y="15.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBABEAAAA=</HashCode>
       <FileName>Game\Geometry\Polygons\IntersectionType.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="Model.Game.Geometry.Direction" Collapsed="true">
-    <Position X="4.25" Y="6.5" Width="1.5" />
+  <Enum Name="Model.Game.Geometry.Direction">
+    <Position X="8.5" Y="18.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAACACAAAAAAAI=</HashCode>
       <FileName>Game\Geometry\Direction.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="Model.Game.GameObjects.Other.MoveMode" Collapsed="true">
-    <Position X="16" Y="0.5" Width="1.5" />
+  <Enum Name="Model.Game.GameObjects.Other.MoveMode">
+    <Position X="12.5" Y="14" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAgAA=</HashCode>
       <FileName>Game\GameObjects\Other\MoveMode.cs</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="Model.Game.GameObjects.Other.PlayerIntersectionResult">
-    <Position X="10" Y="0.5" Width="2" />
+    <Position X="12.5" Y="12.25" Width="2" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAEBAAAAAAEAAAAAAAAACAAAAAAAAAAEAAAA=</HashCode>
       <FileName>Game\GameObjects\Other\PlayerIntersectionResult.cs</FileName>
