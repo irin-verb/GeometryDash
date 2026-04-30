@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ControllerWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07cddd93f5e9c3f4819e49d6996df2a3a907ad45")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1caa45ea845ce5352058a87f1f9272572ad8ab11")]
 [assembly: System.Reflection.AssemblyProductAttribute("ControllerWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ControllerWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
