@@ -19,8 +19,6 @@ master | Общие библиотеки проекта, движок
 console | Консольная реализация игры
 windows | Реализация игры черз wpf-приложение
 
----
-
 Branch | Description
 ---------|--------
 release | Final version of the application + explanatory note
